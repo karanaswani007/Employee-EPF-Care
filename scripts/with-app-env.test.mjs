@@ -7,6 +7,7 @@ import { test } from "node:test";
 import { promisify } from "node:util";
 import {
   APP_ENV_REL_PATH,
+  mergeInitialAdminEnv,
   mergeAppEnv,
   parseAppEnv,
   projectRoot,
@@ -57,6 +58,25 @@ test("an explicit process-env override wins over the file", () => {
   );
   assert.equal(merged.VITE_AUTH_ENABLED, "true");
   assert.equal(merged.PATH, "/usr/bin");
+});
+
+test("local bootstrap env includes only admin keys and prefers process overrides", () => {
+  assert.deepEqual(
+    mergeInitialAdminEnv(
+      {
+        INITIAL_ADMIN_EMAIL: "owner@example.com",
+        INITIAL_ADMIN_PASSWORD: "from-file",
+        ADMIN_RECOVERY_PIN: "",
+        DATABASE_URL: "postgres://must-not-be-forwarded",
+      },
+      { INITIAL_ADMIN_PASSWORD: "from-process", BETTER_AUTH_SECRET: "must-not-be-forwarded" },
+    ),
+    {
+      INITIAL_ADMIN_EMAIL: "owner@example.com",
+      INITIAL_ADMIN_PASSWORD: "from-process",
+      ADMIN_RECOVERY_PIN: "",
+    },
+  );
 });
 
 test("the workspace keeps sign-in enabled for its protected admin area", () => {

@@ -561,7 +561,14 @@ export function LegalPanel() {
 }
 
 export function TeamPanel() {
-  const [rows, setRows] = useState<{ id: string; name: string; email: string; role: Role | null; active: boolean | null }[]>([]);
+  const [rows, setRows] = useState<{
+    id: string;
+    name: string;
+    email: string;
+    role: Role | null;
+    active: boolean | null;
+    request_status: "pending" | "verified" | "rejected" | null;
+  }[]>([]);
   const [error, setError] = useState("");
   const [created, setCreated] = useState("");
   const [busy, setBusy] = useState(false);
@@ -596,7 +603,7 @@ export function TeamPanel() {
   return (
     <>
       <Panel title="Team">
-        <p className="mb-4 max-w-2xl text-sm text-muted">Create individual password accounts, assign dashboard roles, and pause access when needed.</p>
+        <p className="mb-4 max-w-2xl text-sm text-muted">Create staff accounts, assign or change roles, and pause access. Access requests must be verified before a role is assigned.</p>
         <Notice error={error} />
         {created ? <p role="status" className="mb-4 text-sm text-ok">{created}</p> : null}
         <form className="mb-6 grid max-w-3xl gap-3 rounded-xl border border-line bg-paper p-4 sm:grid-cols-2" onSubmit={createAccount}>
@@ -626,10 +633,24 @@ export function TeamPanel() {
         <ul className="divide-y divide-line rounded-xl border border-line bg-card">
           {rows.map((row) => (
             <li key={row.id} className="grid gap-2 px-3 py-3 text-sm sm:grid-cols-[1fr_auto_auto] sm:items-center">
-              <span><strong>{row.name}</strong><span className="block text-muted">{row.email}</span></span>
+              <span>
+                <strong>{row.name}</strong>
+                <span className="block text-muted">{row.email}</span>
+                <span className="block text-xs text-muted">
+                  {row.role
+                    ? `${row.role.replace(/_/g, " ")}${row.active === false ? " · paused" : ""}`
+                    : row.request_status === "pending"
+                      ? "Access request · pending review"
+                      : row.request_status === "verified"
+                        ? "Identity verified · role not assigned"
+                        : row.request_status === "rejected"
+                          ? "Previous request declined"
+                          : "No dashboard role"}
+                </span>
+              </span>
               <select
                 className={fieldClass()}
-                value={row.role ?? "admin"}
+                value={row.role ?? ""}
                 onChange={(event) => {
                   const role = event.target.value;
                   void setStaffRole({ data: { userId: row.id, role, active: row.active !== false } }).then((result) => {
@@ -638,19 +659,27 @@ export function TeamPanel() {
                   });
                 }}
               >
+                {!row.role ? <option value="" disabled>No role assigned</option> : null}
                 {roles.map((role) => <option key={role} value={role}>{role.replace(/_/g, " ")}</option>)}
               </select>
               <button
                 type="button"
+                disabled={!row.role && row.request_status !== "verified"}
                 className="underline"
                 onClick={() => void setStaffRole({
-                  data: { userId: row.id, role: row.role ?? "admin", active: row.active === false },
+                  data: {
+                    userId: row.id,
+                    role: row.role ?? "admin",
+                    active: row.role ? row.active === false : true,
+                  },
                 }).then((result) => {
                   if (!result.ok) setError(result.error);
                   else load();
                 })}
               >
-                {row.active === false ? "Activate" : row.role ? "Deactivate" : "Grant"}
+                {row.role
+                  ? row.active === false ? "Activate" : "Deactivate"
+                  : "Grant verified role"}
               </button>
             </li>
           ))}

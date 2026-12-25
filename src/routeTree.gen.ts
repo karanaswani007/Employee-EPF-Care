@@ -29,6 +29,7 @@ import { Route as AdminAudiencesRouteImport } from './routes/admin/audiences'
 import { Route as AdminAuditRouteImport } from './routes/admin/audit'
 import { Route as AdminFaqsRouteImport } from './routes/admin/faqs'
 import { Route as AdminLegalRouteImport } from './routes/admin/legal'
+import { Route as AdminRequestsRouteImport } from './routes/admin/requests'
 import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
 import { Route as AdminTeamRouteImport } from './routes/admin/team'
 import { Route as AdminTestimonialsRouteImport } from './routes/admin/testimonials'
@@ -143,6 +144,11 @@ const AdminLegalRoute = AdminLegalRouteImport.update({
   path: '/legal',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const AdminRequestsRoute = AdminRequestsRouteImport.update({
+  id: '/requests',
+  path: '/requests',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 const AdminSettingsRoute = AdminSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -233,6 +239,7 @@ export interface FileRoutesByFullPath {
   '/admin/audit': typeof AdminAuditRoute
   '/admin/faqs': typeof AdminFaqsRoute
   '/admin/legal': typeof AdminLegalRoute
+  '/admin/requests': typeof AdminRequestsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/team': typeof AdminTeamRoute
   '/admin/testimonials': typeof AdminTestimonialsRoute
@@ -266,6 +273,7 @@ export interface FileRoutesByTo {
   '/admin/audit': typeof AdminAuditRoute
   '/admin/faqs': typeof AdminFaqsRoute
   '/admin/legal': typeof AdminLegalRoute
+  '/admin/requests': typeof AdminRequestsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/team': typeof AdminTeamRoute
   '/admin/testimonials': typeof AdminTestimonialsRoute
@@ -303,6 +311,7 @@ export interface FileRoutesById {
   '/admin/audit': typeof AdminAuditRoute
   '/admin/faqs': typeof AdminFaqsRoute
   '/admin/legal': typeof AdminLegalRoute
+  '/admin/requests': typeof AdminRequestsRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/team': typeof AdminTeamRoute
   '/admin/testimonials': typeof AdminTestimonialsRoute
@@ -341,6 +350,7 @@ export interface FileRouteTypes {
     | '/admin/audit'
     | '/admin/faqs'
     | '/admin/legal'
+    | '/admin/requests'
     | '/admin/settings'
     | '/admin/team'
     | '/admin/testimonials'
@@ -374,6 +384,7 @@ export interface FileRouteTypes {
     | '/admin/audit'
     | '/admin/faqs'
     | '/admin/legal'
+    | '/admin/requests'
     | '/admin/settings'
     | '/admin/team'
     | '/admin/testimonials'
@@ -410,6 +421,7 @@ export interface FileRouteTypes {
     | '/admin/audit'
     | '/admin/faqs'
     | '/admin/legal'
+    | '/admin/requests'
     | '/admin/settings'
     | '/admin/team'
     | '/admin/testimonials'
@@ -580,6 +592,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLegalRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/admin/requests': {
+      id: '/admin/requests'
+      path: '/requests'
+      fullPath: '/admin/requests'
+      preLoaderRoute: typeof AdminRequestsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
     '/admin/settings': {
       id: '/admin/settings'
       path: '/settings'
@@ -722,6 +741,7 @@ interface AdminRouteRouteChildren {
   AdminAuditRoute: typeof AdminAuditRoute
   AdminFaqsRoute: typeof AdminFaqsRoute
   AdminLegalRoute: typeof AdminLegalRoute
+  AdminRequestsRoute: typeof AdminRequestsRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
   AdminTeamRoute: typeof AdminTeamRoute
   AdminTestimonialsRoute: typeof AdminTestimonialsRoute
@@ -739,6 +759,7 @@ const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminAuditRoute: AdminAuditRoute,
   AdminFaqsRoute: AdminFaqsRoute,
   AdminLegalRoute: AdminLegalRoute,
+  AdminRequestsRoute: AdminRequestsRoute,
   AdminSettingsRoute: AdminSettingsRoute,
   AdminTeamRoute: AdminTeamRoute,
   AdminTestimonialsRoute: AdminTestimonialsRoute,

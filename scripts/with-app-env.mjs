@@ -7,9 +7,10 @@
  * `VITE_AUTH_ENABLED` — a divergence that only shows up as a built-output
  * mismatch long after the fact. Anything that starts Vite directly bypasses it.
  *
- * Only `VITE_`-prefixed keys are honored: the file is a build flag carrier, not
- * a secret store, and only `VITE_` vars reach the browser anyway. A real
- * `process.env` entry always wins, so an explicit override still works.
+ * The app-env file is only a build flag carrier: only `VITE_` keys are honored.
+ * For local dev/preview, the four first-admin bootstrap keys are read from
+ * `.env` and passed only to the server process. Other `.env` values, including
+ * database credentials, are not copied into the Vite process.
  *
  * That precedence also means the file governs this workspace only. A deployed
  * build runs with the provider's project env, where the deployer sets
@@ -28,6 +29,12 @@ import { fileURLToPath } from "node:url";
 export const APP_ENV_REL_PATH = ".grok/app-env.json";
 
 const VITE_PREFIX = "VITE_";
+const INITIAL_ADMIN_KEYS = [
+  "INITIAL_ADMIN_EMAIL",
+  "INITIAL_ADMIN_NAME",
+  "INITIAL_ADMIN_PASSWORD",
+  "ADMIN_RECOVERY_PIN",
+];
 
 /**
  * Parse an app-env document, keeping only `VITE_`-prefixed string entries.
@@ -63,6 +70,16 @@ export function readAppEnv(root) {
 /** File values under the process environment: an explicit override wins. */
 export function mergeAppEnv(appEnv, processEnv) {
   return { ...appEnv, ...processEnv };
+}
+
+/** Select only first-admin bootstrap values, with process env taking precedence. */
+export function mergeInitialAdminEnv(fileEnv, processEnv) {
+  const env = {};
+  for (const key of INITIAL_ADMIN_KEYS) {
+    const value = processEnv[key] ?? fileEnv[key];
+    if (typeof value === "string") env[key] = value;
+  }
+  return env;
 }
 
 /**
@@ -104,13 +121,20 @@ export function isMainModule(moduleUrl) {
   }
 }
 
-function main(argv) {
+async function main(argv) {
   const [command, ...args] = argv;
   if (!command) {
     console.error("usage: node scripts/with-app-env.mjs <command> [args…]");
     process.exit(2);
   }
-  const env = mergeAppEnv(readAppEnv(projectRoot()), process.env);
+  const root = projectRoot();
+  let localAdminEnv = {};
+  if (command === "vite" && (args[0] === "dev" || args[0] === "preview")) {
+    const { loadEnv } = await import("vite");
+    const mode = args[0] === "dev" ? "development" : "production";
+    localAdminEnv = mergeInitialAdminEnv(loadEnv(mode, root, ""), process.env);
+  }
+  const env = mergeAppEnv({ ...localAdminEnv, ...readAppEnv(root) }, process.env);
   const isWindowsVite = process.platform === "win32" && command === "vite";
   const executable = isWindowsVite ? process.execPath : command;
   const executableArgs = isWindowsVite
@@ -131,5 +155,8 @@ function main(argv) {
 }
 
 if (isMainModule(import.meta.url)) {
-  main(process.argv.slice(2));
+  void main(process.argv.slice(2)).catch((error) => {
+    console.error("[with-app-env] failed to prepare the command environment:", error?.message || error);
+    process.exit(1);
+  });
 }

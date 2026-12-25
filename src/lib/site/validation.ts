@@ -117,7 +117,10 @@ export function fieldErrors(error: z.ZodError): Record<string, string> {
   return fields;
 }
 
-export function can(role: Role, area: "enquiry" | "content" | "team" | "delete" | "audit"): boolean {
+export function can(
+  role: Role,
+  area: "enquiry" | "content" | "team" | "delete" | "audit" | "access_review",
+): boolean {
   if (role === "super_admin") return true;
   if (role === "admin") return area !== "team";
   if (role === "enquiry_manager") return area === "enquiry";

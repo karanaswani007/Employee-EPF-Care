@@ -5,7 +5,7 @@ import { mapSettings } from "./map";
 import type { Settings } from "./types";
 import { can, enquiryStatuses, roles, type Role } from "./validation";
 
-type Area = "enquiry" | "content" | "team" | "delete" | "audit";
+type Area = "enquiry" | "content" | "team" | "delete" | "audit" | "access_review";
 type SerializableRow = Record<string, string | number | boolean | null>;
 
 type AdminEnquiry = {
@@ -79,6 +79,12 @@ export const getMyAccess = createServerFn({ method: "GET" })
     const name = ctx.user?.name ?? "";
     const email = ctx.user?.email ?? "";
     if (!ctx.staff) {
+      const [request] = await ctx.sql<{ status: "pending" | "verified" | "rejected" }>`
+        select status from staff_access_requests where user_id = ${context.userId}
+      `;
+      if (request?.status === "pending") return { kind: "pending" as const, name, email };
+      if (request?.status === "verified") return { kind: "verified" as const, name, email };
+      if (request?.status === "rejected") return { kind: "rejected" as const, name, email };
       return { kind: "none" as const, bootstrap: false, name, email };
     }
     if (!ctx.staff.active) return { kind: "inactive" as const, name, email };
@@ -114,6 +120,27 @@ export const getAdminLoginStatus = createServerFn({ method: "GET" }).handler(asy
     setupHint: bootstrap,
   };
 });
+
+export const submitStaffAccessRequest = createServerFn({ method: "POST" })
+  .validator((input: Record<string, unknown>) => input)
+  .handler(async ({ data }) => {
+    const name = typeof data.name === "string" ? data.name : "";
+    const email = typeof data.email === "string" ? data.email : "";
+    const password = typeof data.password === "string" ? data.password : "";
+    const reason = typeof data.reason === "string" ? data.reason : "";
+    const { getRequest } = await import("@tanstack/react-start/server");
+    const { assertSameSiteRequest } = await import("@/lib/auth/isolation.server");
+    assertSameSiteRequest();
+    const request = getRequest();
+    const remoteAddress = (
+      request?.headers.get("x-forwarded-for")?.split(",", 1)[0]?.trim() ||
+      request?.headers.get("x-real-ip")?.trim() ||
+      ""
+    ).slice(0, 128);
+    const sql = await db();
+    const { submitStaffAccessRequest: submit } = await import("./access-request.server");
+    return submit(sql, { name, email, password, reason, remoteAddress });
+  });
 
 export const createStaffUser = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
@@ -164,6 +191,12 @@ export const createStaffUser = createServerFn({ method: "POST" })
     await setCredentialPassword(sql, user.id, password);
     await sql`
       insert into staff (user_id, role, active) values (${user.id}, ${role}, true)
+    `;
+    await sql`
+      update staff_access_requests
+      set status = 'verified', reviewed_by = ${context.userId},
+        reviewed_at = now(), updated_at = now()
+      where user_id = ${user.id} and status = 'pending'
     `;
     await audit(sql, context.userId, "create", "staff", user.id, `${role} ${email}`);
     return { ok: true as const };
@@ -1105,21 +1138,88 @@ export const listTeam = createServerFn({ method: "GET" })
       email: string;
       role: Role | null;
       active: boolean | null;
+      request_status: "pending" | "verified" | "rejected" | null;
     }>`
-      select u.id, u.name, u.email, s.role, s.active
+      select u.id, u.name, u.email, s.role, s.active, r.status as request_status
       from "user" u
       left join staff s on s.user_id = u.id
+      left join staff_access_requests r on r.user_id = u.id
+      where s.user_id is not null or r.status = 'verified'
       order by u."createdAt" desc
     `;
   });
 
+export const listAccessRequests = createServerFn({ method: "GET" })
+  .middleware([authMiddleware])
+  .handler(async ({ context }) => {
+    const { sql } = await allow(context.userId, "access_review");
+    return sql<{
+      id: string;
+      name: string;
+      email: string;
+      reason: string;
+      requested_at: string;
+    }>`
+      select u.id, u.name, u.email, r.reason,
+        to_char(r.requested_at, 'DD Mon YYYY HH24:MI') as requested_at
+      from staff_access_requests r
+      join "user" u on u.id = r.user_id
+      where r.status = 'pending'
+      order by r.requested_at asc
+    `;
+  });
+
+export const reviewAccessRequest = createServerFn({ method: "POST" })
+  .middleware([authMiddleware])
+  .validator((input: Record<string, unknown>) => input)
+  .handler(async ({ context, data }) => {
+    const userId = typeof data.userId === "string" ? data.userId : "";
+    const decision = data.decision === "verify" || data.decision === "reject"
+      ? data.decision
+      : null;
+    if (!userId || !decision) {
+      return { ok: false as const, error: "Choose a valid request and review decision." };
+    }
+    if (userId === context.userId) {
+      return { ok: false as const, error: "You cannot review your own access request." };
+    }
+    const { sql } = await allow(context.userId, "access_review");
+    const status = decision === "verify" ? "verified" : "rejected";
+    const [updated] = await sql<{ user_id: string }>`
+      update staff_access_requests
+      set status = ${status}, reviewed_by = ${context.userId},
+        reviewed_at = now(), updated_at = now()
+      where user_id = ${userId} and status = 'pending'
+      returning user_id
+    `;
+    if (!updated) {
+      return { ok: false as const, error: "This request is no longer pending." };
+    }
+    await audit(sql, context.userId, decision, "access_request", userId);
+    return { ok: true as const };
+  });
+
 export const setStaffRole = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
-  .validator((input: { userId: string; role: string; active: boolean }) => input)
+  .validator((input: Record<string, unknown>) => input)
   .handler(async ({ context, data }) => {
     const { sql } = await allow(context.userId, "team");
-    if (!roles.includes(data.role as Role)) return { ok: false as const, error: "Unknown role." };
-    if (data.userId === context.userId && (data.role !== "super_admin" || !data.active)) {
+    const userId = typeof data.userId === "string" ? data.userId : "";
+    const role = typeof data.role === "string" ? data.role : "";
+    if (!userId || typeof data.active !== "boolean") {
+      return { ok: false as const, error: "Choose a valid account and access state." };
+    }
+    if (!roles.includes(role as Role)) return { ok: false as const, error: "Unknown role." };
+    const [existingStaff] = await sql<{ user_id: string }>`
+      select user_id from staff where user_id = ${userId}
+    `;
+    if (!existingStaff) {
+      const { isAccessRequestVerified } = await import("./access-request.server");
+      if (!(await isAccessRequestVerified(sql, userId))) {
+        return { ok: false as const, error: "Verify the access request before assigning a role." };
+      }
+    }
+    if (userId === context.userId && (role !== "super_admin" || !data.active)) {
       const [{ n }] = await sql<{ n: number }>`
         select count(*)::int as n from staff
         where role = 'super_admin' and active = true and user_id <> ${context.userId}
@@ -1127,10 +1227,10 @@ export const setStaffRole = createServerFn({ method: "POST" })
       if (n === 0) return { ok: false as const, error: "Keep at least one active super admin." };
     }
     await sql`
-      insert into staff (user_id, role, active) values (${data.userId}, ${data.role}, ${Boolean(data.active)})
+      insert into staff (user_id, role, active) values (${userId}, ${role}, ${data.active})
       on conflict (user_id) do update set role = excluded.role, active = excluded.active
     `;
-    await audit(sql, context.userId, "role", "staff", data.userId, `${data.role} active=${data.active}`);
+    await audit(sql, context.userId, "role", "staff", userId, `${role} active=${data.active}`);
     return { ok: true as const };
   });
 

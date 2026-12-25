@@ -63,6 +63,7 @@ test("the enabled auth schema is copied into the globbed directory", () => {
     { name: "0002_epf.sql", path: "0002_epf.sql" },
     { name: "0003_founder_profile.sql", path: "0003_founder_profile.sql" },
     { name: "0004_admin_password_auth.sql", path: "0004_admin_password_auth.sql" },
+    { name: "0005_staff_access_requests.sql", path: "0005_staff_access_requests.sql" },
   ]);
   assert.ok(readdirSync(join(migrationsDir, "auth")).includes("0001_auth.sql"));
 });

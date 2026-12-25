@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { containsSensitive, makeReference, normalizeMobile } from "./format.ts";
-import { enquirySchema, fieldErrors } from "./validation.ts";
+import { can, enquirySchema, fieldErrors } from "./validation.ts";
 
 const valid = {
   fullName: "Asha Menon",
@@ -47,4 +47,11 @@ test("flags identity numbers and passwords", () => {
 test("reference ids are dated and compact", () => {
   const ref = makeReference(new Date("2026-12-14T00:00:00Z"));
   assert.match(ref, /^EPF-20261214-[A-Z2-9]{4}$/);
+});
+
+test("existing admins can verify access requests but cannot manage roles", () => {
+  assert.equal(can("admin", "access_review"), true);
+  assert.equal(can("admin", "team"), false);
+  assert.equal(can("super_admin", "team"), true);
+  assert.equal(can("enquiry_manager", "access_review"), false);
 });
