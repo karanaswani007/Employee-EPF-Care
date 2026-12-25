@@ -1,0 +1,895 @@
+MASTER PRODUCTION-LEVEL FULL STACK DEVELOPMENT PROMPT
+
+Project: Employee EPF Care India
+
+Developed by HK SoftTech
+
+Act as a Senior Full Stack Software Architect, UI/UX Designer, Backend Engineer, Database Architect, Security Engineer, and SEO Specialist.
+
+Your task is to design and develop a complete, production-ready, enterprise-quality dynamic business consultancy website for the brand:
+
+Employee EPF Care India
+
+Founder: Kamal Shukla
+Development Company: HK SoftTech
+Target Market: All India
+
+Official business website objective:
+
+Build a trusted nationwide online consultancy platform that allows employees, employers, HR departments, and corporate organizations to explore consultancy services and directly connect through WhatsApp, phone calls, and online enquiry forms.
+
+IMPORTANT: This must be a real, fully functional full-stack application, not a static website, UI prototype, or frontend-only template.
+
+---
+
+1. TECHNOLOGY STACK
+
+Use the following technologies:
+
+Frontend:
+
+- Next.js (latest stable version)
+- TypeScript
+- Tailwind CSS
+- Modern reusable React components
+- Lucide React icons
+- Responsive design
+
+Backend:
+
+- Next.js server-side architecture
+- Secure API routes / Server Actions
+- Server-side validation
+- Secure authentication
+
+Database:
+
+- Neon PostgreSQL
+- Prisma ORM
+- Proper relational database structure
+- Database migrations
+
+Authentication:
+
+- Secure admin authentication
+- Secure password hashing
+- HTTP-only secure cookies
+- Role-based access control
+- Login rate limiting
+
+Deployment:
+
+- Vercel
+- Neon Database
+- Environment variable configuration
+
+Use stable, compatible package versions and maintain a clean, scalable project architecture.
+
+---
+
+2. BRAND IDENTITY AND UI/UX DESIGN
+
+Create a premium, professional, corporate consultancy website.
+
+Brand Name:
+Employee EPF Care India
+
+Founder:
+Kamal Shukla
+
+Design direction:
+
+- Navy Blue
+- Royal Blue
+- White
+- Subtle Light Grey
+- Minimal professional accent colors
+
+Design requirements:
+
+- Premium corporate appearance.
+- Clean and modern typography.
+- Professional spacing and alignment.
+- Elegant cards and subtle shadows.
+- Smooth animations.
+- Professional icons.
+- Beautiful hover interactions.
+- Modern navigation bar.
+- Mobile-first responsive layout.
+- Excellent accessibility.
+- Fast loading.
+- Consistent design system.
+
+Avoid:
+
+- Generic AI-generated website appearance.
+- Excessive gradients.
+- Unnecessary animations.
+- Overloaded sections.
+- Random colors.
+- Fake statistics.
+- Fake client logos.
+- Fake reviews.
+- Unverified government affiliations.
+
+The website should look like a trustworthy Indian financial and compliance consultancy.
+
+Create a custom logo concept using typography and an appropriate professional icon. Keep the logo editable and replaceable.
+
+---
+
+3. WEBSITE STRUCTURE
+
+Develop the following public-facing pages.
+
+A. Homepage (/)
+
+Create a premium homepage containing:
+
+1. Professional header and navigation.
+2. Hero section with a strong headline.
+3. Short business introduction.
+4. Primary CTA: Explore Our Services.
+5. Secondary CTA: Contact Our Experts.
+6. WhatsApp contact button.
+7. Core services overview.
+8. Who We Serve section.
+9. Why Choose Us section.
+10. Our Working Process.
+11. About Founder section.
+12. Frequently Asked Questions.
+13. Testimonials section (only admin-approved genuine testimonials).
+14. Latest Articles / Knowledge Center.
+15. Strong contact CTA.
+16. Professional footer.
+
+Suggested hero headline:
+
+"Your Trusted Partner for PF, EPF, ESI, Payroll & Employer Compliance."
+
+Suggested subtitle:
+
+"Comprehensive consultancy support for employees, employers, HR teams and organizations across India."
+
+Never display fabricated claims such as government authorization, guaranteed refunds, guaranteed claim settlement, or official EPFO partnership.
+
+B. About Us (/about)
+
+Include:
+
+- Company introduction.
+- Founder introduction.
+- Mission.
+- Vision.
+- Core values.
+- Business approach.
+- Why customers should connect with the consultancy.
+
+Founder: Kamal Shukla.
+
+All content should be dynamically manageable from the admin dashboard.
+
+C. Services (/services)
+
+Create a professional service listing page.
+
+Each service must have:
+
+- Service title.
+- Icon.
+- Short description.
+- Full description.
+- Benefits.
+- Eligibility / target audience where relevant.
+- Process.
+- Frequently asked questions.
+- SEO metadata.
+- Contact CTA.
+- WhatsApp CTA.
+
+Create individual dynamic service detail pages using SEO-friendly slugs.
+
+Initial services:
+
+1. EPFO & PF Consultancy
+2. Employee PF Withdrawal Assistance
+3. PF Transfer Assistance
+4. PF KYC and UAN Assistance
+5. PF Pension / EPS Guidance
+6. Private PF Trust Consultancy
+7. ESI Consultancy
+8. Income Tax Consultancy
+9. TDS Consultancy
+10. Payroll Management
+11. Employer Compliance
+12. HR Compliance Consultancy
+
+Private PF Trust coverage should include informational service categories relating to organizations such as:
+
+- Wipro
+- Adecco
+- HCL
+- TCS
+- Shriram Finance
+
+Do not imply official partnerships or authorization from these organizations. Clearly state that these are independent consultancy services wherever relevant.
+
+All services must be dynamically manageable.
+
+D. Individual Service Details (/services/[slug])
+
+Create a reusable dynamic service template.
+
+Fetch service information from the database.
+
+Include:
+
+- Breadcrumb navigation.
+- Service heading.
+- Detailed content.
+- Benefits.
+- Process.
+- FAQs.
+- Related services.
+- Enquiry form.
+- WhatsApp contact.
+
+Add metadata and Open Graph information dynamically.
+
+E. Who We Serve (/who-we-serve)
+
+Create separate sections for:
+
+- Individual Employees
+- Employers
+- HR Departments
+- Corporate Organizations
+
+Explain the consultancy services relevant to each audience.
+
+F. Contact Us (/contact)
+
+Include:
+
+- Contact information.
+- Phone number.
+- WhatsApp number.
+- Business email.
+- Office address (only if provided by the client).
+- Google Maps integration (only when a verified address is available).
+- Contact form.
+- Business hours (admin configurable).
+
+All contact details must be editable from the admin panel.
+
+G. Blog / Knowledge Center
+
+Routes:
+
+/blog
+/blog/[slug]
+
+Create a complete dynamic blog system.
+
+Features:
+
+- Blog listing.
+- Individual article pages.
+- Featured images.
+- Categories.
+- Tags.
+- Search.
+- Related articles.
+- Reading time.
+- SEO metadata.
+- Social sharing.
+
+Admin must be able to create, edit, publish, unpublish and delete articles.
+
+Support draft and published statuses.
+
+H. FAQ (/faq)
+
+Create dynamic frequently asked questions.
+
+Organize FAQs by service category.
+
+Admin must manage all FAQs.
+
+I. Legal Pages
+
+Create:
+
+- Privacy Policy
+- Terms & Conditions
+- Disclaimer
+- Refund Policy (if applicable)
+
+All legal content should be editable from the admin panel.
+
+Do not present generic legal templates as legally reviewed. Mark them for client/legal review before publication.
+
+---
+
+4. LEAD GENERATION SYSTEM
+
+Lead generation is one of the most important features.
+
+Create a complete enquiry management system.
+
+Enquiry form fields:
+
+- Full Name
+- Mobile Number
+- Email Address (optional)
+- Customer Type
+- Service Required
+- State
+- City
+- Preferred Contact Method
+- Message
+- Consent Checkbox
+
+Customer Type options:
+
+- Individual Employee
+- Employer
+- HR Department
+- Corporate Organization
+- Other
+
+Service Required should load dynamically from the services database.
+
+On submission:
+
+1. Validate all input server-side.
+2. Apply spam protection and rate limiting.
+3. Save enquiry to PostgreSQL.
+4. Generate a unique enquiry reference ID.
+5. Display a professional success message.
+6. Notify the admin through configured email integration.
+7. Optionally send an acknowledgement email to the customer.
+8. Provide WhatsApp contact as an additional communication option.
+
+Never expose database credentials or email API keys in frontend code.
+
+Create a floating WhatsApp button.
+
+WhatsApp message should be dynamically configurable.
+
+Create click-to-call functionality using the configured business phone number.
+
+Add source tracking:
+
+- Homepage
+- Service page
+- Blog
+- Contact page
+- Other landing pages
+
+Track UTM parameters when available.
+
+Include consent and privacy information near the form.
+
+Do not collect Aadhaar numbers, PAN numbers, UAN passwords, EPFO passwords, bank credentials, OTPs, or unnecessary sensitive documents through public forms.
+
+---
+
+5. COMPLETE ADMIN DASHBOARD
+
+Admin dashboard route:
+
+/admin
+
+Create a secure, professional admin panel.
+
+The admin panel must be fully connected to the database.
+
+Admin authentication
+
+- Secure login.
+- Logout.
+- Password hashing.
+- Session management.
+- Protected routes.
+- Rate limiting.
+- No public admin registration.
+- No hardcoded production credentials.
+
+Create an initial admin setup process using a secure server-side environment configuration or controlled deployment seed.
+
+Dashboard overview
+
+Show:
+
+- Total enquiries.
+- New enquiries.
+- In-progress enquiries.
+- Converted enquiries.
+- Closed enquiries.
+- Total services.
+- Published blogs.
+- Recent enquiries.
+- Enquiry trends.
+
+Use real database data only.
+
+A. Enquiry Management
+
+Admin can:
+
+- View all enquiries.
+- Search enquiries.
+- Filter by service.
+- Filter by customer type.
+- Filter by date.
+- View complete enquiry details.
+- Update enquiry status.
+- Add internal notes.
+- Assign enquiries to team members if enabled.
+- Export permitted enquiry data to CSV.
+- Delete enquiries according to retention policy.
+
+Enquiry statuses:
+
+- New
+- Contacted
+- In Progress
+- Converted
+- Closed
+- Spam
+
+Store status history for accountability.
+
+B. Services Management
+
+Admin can:
+
+- Create services.
+- Edit services.
+- Delete services.
+- Upload service images.
+- Change service icons.
+- Update descriptions.
+- Manage benefits.
+- Manage FAQs.
+- Update SEO metadata.
+- Publish/unpublish.
+- Change display order.
+
+C. Blog Management
+
+Admin can:
+
+- Create blogs.
+- Edit blogs.
+- Delete blogs.
+- Upload featured images.
+- Manage categories.
+- Manage tags.
+- Save drafts.
+- Schedule publication if supported.
+- Publish/unpublish.
+- Edit SEO information.
+
+D. Testimonials Management
+
+Admin can:
+
+- Add testimonials.
+- Edit testimonials.
+- Approve testimonials.
+- Reject testimonials.
+- Publish/unpublish.
+
+Only display genuine, approved testimonials.
+
+E. FAQ Management
+
+Full CRUD functionality.
+
+F. Website Settings
+
+Create a central settings management system.
+
+Admin can update:
+
+- Brand name.
+- Logo.
+- Favicon.
+- Founder name.
+- Business description.
+- Phone number.
+- WhatsApp number.
+- Email.
+- Office address.
+- Social media links.
+- Business hours.
+- Footer information.
+- Homepage hero heading.
+- Homepage hero description.
+- Homepage CTA labels.
+- SEO defaults.
+- Google Analytics ID.
+- Google Search Console verification.
+- WhatsApp default message.
+
+All these settings should come from the database.
+
+G. User Management
+
+If multiple admin/team members are supported:
+
+- Create users.
+- Edit users.
+- Deactivate users.
+- Assign roles.
+- Control permissions.
+
+Roles:
+
+- Super Admin
+- Admin
+- Enquiry Manager
+- Content Manager
+
+Enforce permissions on the server, not merely by hiding dashboard buttons.
+
+---
+
+6. DATABASE ARCHITECTURE
+
+Design a normalized PostgreSQL schema using Prisma.
+
+Create appropriate tables/models:
+
+1. AdminUser
+2. Role
+3. Permission (if using granular permissions)
+4. Service
+5. ServiceFAQ
+6. Enquiry
+7. EnquiryNote
+8. EnquiryStatusHistory
+9. Blog
+10. BlogCategory
+11. BlogTag
+12. Testimonial
+13. FAQ
+14. WebsiteSetting
+15. Media
+16. AuditLog
+
+Define:
+
+- Primary keys.
+- Foreign keys.
+- Unique constraints.
+- Indexes.
+- Created timestamps.
+- Updated timestamps.
+- Appropriate relations.
+- Cascading behavior only where safe.
+
+Use migrations.
+
+Create a secure seed script for initial service categories and admin setup.
+
+Do not insert fake testimonials, fake leads, fake clients, or fabricated business statistics.
+
+Use proper database transactions where necessary.
+
+---
+
+7. SECURITY REQUIREMENTS
+
+Security is mandatory.
+
+Implement:
+
+- Server-side validation using Zod or equivalent.
+- Secure authentication.
+- Password hashing using Argon2id or bcrypt with appropriate settings.
+- Secure HTTP-only cookies.
+- CSRF protection where applicable.
+- SQL injection prevention through ORM.
+- XSS prevention.
+- Content Security Policy.
+- Rate limiting.
+- Login brute-force protection.
+- Secure file upload validation.
+- File size limits.
+- MIME type validation.
+- Authorization checks on every protected operation.
+- Safe error handling.
+- Security headers.
+- Environment variable protection.
+- Audit logging for sensitive admin actions.
+
+Never expose:
+
+- Database URLs.
+- Password hashes.
+- Secret keys.
+- API credentials.
+- Internal admin information.
+
+Use least-privilege database access.
+
+Do not store customer passwords, OTPs, or government portal credentials.
+
+Do not store sensitive identity documents unless a separately secured and legally reviewed document-handling system is explicitly implemented.
+
+---
+
+8. SEO AND DIGITAL MARKETING
+
+Implement complete technical SEO.
+
+Features:
+
+- Dynamic page titles.
+- Meta descriptions.
+- Canonical URLs.
+- Open Graph tags.
+- Twitter cards.
+- XML sitemap.
+- robots.txt.
+- Breadcrumbs.
+- Structured data using valid Schema.org types.
+- Organization schema.
+- LocalBusiness schema only when applicable and verified.
+- Article schema for blogs.
+- Service schema where appropriate.
+- Semantic HTML.
+- Optimized images.
+- Clean URL slugs.
+- Internal linking.
+- Google Analytics integration.
+- Google Search Console verification support.
+
+Target keywords naturally:
+
+- EPF Consultancy India
+- PF Consultancy Services
+- EPFO Assistance
+- PF Withdrawal Assistance
+- PF Transfer Assistance
+- Private PF Trust Services
+- ESI Consultancy
+- Payroll Management Services
+- Employer Compliance Services
+- TDS Consultancy
+
+Do not use keyword stuffing or guarantee Google rankings.
+
+---
+
+9. PERFORMANCE AND ACCESSIBILITY
+
+Implement:
+
+- Server-side rendering where appropriate.
+- Static generation for suitable public pages.
+- Dynamic rendering for database-driven content when needed.
+- Lazy loading.
+- Optimized image delivery.
+- Code splitting.
+- Efficient database queries.
+- Pagination.
+- Caching with proper invalidation.
+- Loading states.
+- Empty states.
+- Error boundaries.
+- Accessible form labels.
+- Keyboard navigation.
+- Proper color contrast.
+- Mobile responsive navigation.
+
+Target excellent Core Web Vitals.
+
+---
+
+10. WEBSITE CONTENT MANAGEMENT
+
+No important business content should be permanently hardcoded in frontend components.
+
+The admin dashboard must control:
+
+- Homepage content.
+- Hero content.
+- Services.
+- About information.
+- Founder information.
+- FAQs.
+- Testimonials.
+- Blogs.
+- Contact information.
+- Footer.
+- Social links.
+- Legal content.
+- SEO metadata.
+
+Use sensible fallback content if database settings are missing.
+
+Make sure the website remains usable even if optional sections are empty.
+
+---
+
+11. PROJECT STRUCTURE
+
+Maintain a scalable and professional folder structure.
+
+Suggested organization:
+
+src/
+app/
+(public)/
+admin/
+api/
+components/
+layout/
+home/
+services/
+forms/
+admin/
+ui/
+lib/
+auth/
+db/
+validation/
+security/
+email/
+seo/
+hooks/
+types/
+config/
+
+prisma/
+schema.prisma
+migrations/
+seed.ts
+
+public/
+images/
+icons/
+
+Also include:
+
+- README.md
+- .env.example
+- package.json
+- Deployment instructions
+- Database setup instructions
+- Testing instructions
+
+Keep components reusable and maintain separation of concerns.
+
+---
+
+12. TESTING
+
+Write meaningful tests.
+
+Include:
+
+- Authentication tests.
+- Authorization tests.
+- Enquiry submission tests.
+- Database integration tests.
+- Services CRUD tests.
+- Blog CRUD tests.
+- Form validation tests.
+- API security tests.
+- Responsive UI testing.
+- Error handling tests.
+
+Use appropriate testing tools such as Vitest and Playwright.
+
+Test the actual application flows.
+
+Do not claim a feature is complete unless it has been implemented and tested.
+
+---
+
+13. DEPLOYMENT
+
+The final project must be deployable on Vercel.
+
+Prepare:
+
+1. Neon PostgreSQL database setup.
+2. Prisma migrations.
+3. Secure admin initialization.
+4. Vercel deployment configuration.
+5. Environment variables.
+6. Production build.
+7. Domain connection instructions.
+8. SSL/HTTPS configuration.
+9. Backup and recovery recommendations.
+10. Post-deployment smoke testing.
+
+Provide a complete .env.example containing variable names and safe placeholders only.
+
+Never include real secrets in source code.
+
+Ensure production builds successfully.
+
+---
+
+14. DEVELOPMENT EXECUTION RULES
+
+Follow these instructions strictly:
+
+1. First analyze the entire project requirements.
+2. Prepare the system architecture.
+3. Design the database schema.
+4. Create the reusable UI design system.
+5. Build the public website.
+6. Implement backend APIs.
+7. Connect PostgreSQL.
+8. Build the admin dashboard.
+9. Implement authentication and authorization.
+10. Implement enquiry and email systems.
+11. Implement SEO.
+12. Perform security testing.
+13. Perform responsive testing.
+14. Prepare deployment documentation.
+
+Do not skip backend functionality.
+
+Do not use fake API responses in production functionality.
+
+Do not use localStorage as a replacement for database persistence.
+
+Do not create buttons that do nothing.
+
+Every form, link, button, filter, search box, dashboard action, and navigation item must work.
+
+If an external integration requires API credentials, implement its configuration interface and clearly document the missing credentials.
+
+Do not invent the client's:
+
+- Phone number.
+- WhatsApp number.
+- Email address.
+- Office address.
+- Business registration details.
+- Government affiliations.
+- Customer testimonials.
+- Certifications.
+
+Use clearly marked configurable placeholders until the client supplies verified information.
+
+If something is unclear, make a sensible engineering decision and document the assumption rather than inventing business facts.
+
+---
+
+15. FINAL DELIVERABLES
+
+Deliver a complete project containing:
+
+1. Premium responsive business website.
+2. Complete public pages.
+3. Dynamic service management.
+4. Dynamic blog management.
+5. Complete enquiry management.
+6. Secure admin dashboard.
+7. PostgreSQL database.
+8. Secure authentication.
+9. SEO implementation.
+10. WhatsApp and call integration.
+11. Email notification integration.
+12. Testing suite.
+13. Production deployment configuration.
+14. Complete documentation.
+
+FINAL QUALITY STANDARD:
+
+The finished website must be suitable for a real Indian consultancy business serving customers nationwide.
+
+It must be visually premium, technically scalable, secure, maintainable, SEO-friendly, mobile responsive, and genuinely functional.
+
+The result should reflect the professional development standards of HK SoftTech.
+
+Do not stop after generating a homepage or design preview. Continue implementing the complete application until all specified modules are built, integrated, tested, and documented.
