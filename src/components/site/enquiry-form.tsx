@@ -75,6 +75,7 @@ export function EnquiryForm({ services, source, defaultService, whatsapp = "", w
   return (
     <form
       className="grid gap-4"
+      autoComplete="off"
       onSubmit={(event) => {
         event.preventDefault();
         setError("");
@@ -148,10 +149,14 @@ export function EnquiryForm({ services, source, defaultService, whatsapp = "", w
       </label>
       {errors.consent ? <p className="text-sm text-danger">{errors.consent}</p> : null}
       <div className="absolute -left-[9999px]" aria-hidden="true">
-        <label>
-          Company website
-          <input tabIndex={-1} autoComplete="off" value={form.companyWebsite} onChange={(event) => set("companyWebsite", event.target.value)} />
-        </label>
+        <input
+          type="text"
+          tabIndex={-1}
+          aria-label="Leave this field empty"
+          autoComplete="new-password"
+          value={form.companyWebsite}
+          onChange={(event) => set("companyWebsite", event.target.value)}
+        />
       </div>
       {error ? <p role="alert" className="text-sm text-danger">{error}</p> : null}
       <button type="submit" disabled={pending} className="h-11 rounded-md bg-navy px-5 text-sm font-semibold text-on-navy disabled:opacity-60">
