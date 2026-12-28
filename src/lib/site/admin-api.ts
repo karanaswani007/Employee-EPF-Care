@@ -933,7 +933,7 @@ export const saveFaq = createServerFn({ method: "POST" })
     const sort = Number(data.sort) || 0;
     const published = Boolean(data.published);
     if (!category || question.length < 5 || answer.length < 5) {
-      return { ok: false as const, error: "Category, question, and answer are required." };
+      return { ok: false as const, error: "Category, question and answer are required." };
     }
     const id = Number(data.id) || 0;
     if (id) {

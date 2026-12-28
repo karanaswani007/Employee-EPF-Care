@@ -2,7 +2,7 @@
 name: game-character-consistency
 description: >
   Deep guide for CHARACTER IDENTITY across images: turnarounds (front/side/
-  back), state and damage variants, palette swaps, equipment changes, and
+  back), state and damage variants, palette swaps, equipment changes and
   same-character-in-context sets. Use whenever generating character
   turnarounds, character sheets, variants of an existing sprite, or any
   same-subject multi-image set. Complements game-asset-core.
@@ -59,7 +59,7 @@ sentence.
 - Damage states are STATES, not action frames: worn, cracked, dented — no
   debris flying mid-air.
 - Verify by viewing base and variant together: background hue, framing,
-  proportions, and all unrequested details must match. Escalating states
+  proportions and all unrequested details must match. Escalating states
   (hurt → critical) must be strictly ordered when viewed as a set.
 
 ## 5. Verify

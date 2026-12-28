@@ -14,12 +14,12 @@ export const Route = createFileRoute("/_public/contact")({
       "@type": "ContactPage",
       name: `Contact ${settings.brandName}`,
       url,
-      description: "Send an enquiry about PF, ESI, payroll, or employer compliance. Do not include identity numbers or passwords.",
+      description: "Contact Employee EPF Care for PF, ESI, payroll, or employer compliance assistance in Hyderabad and across India. Do not include identity numbers or passwords.",
       mainEntity: { "@type": "ProfessionalService", name: settings.brandName, url: absoluteUrl(settings.publicUrl, "/") },
     };
     return pageHead({
       title: `Contact ${settings.brandName}`,
-      description: "Send an enquiry about PF, ESI, payroll, or employer compliance. Do not include identity numbers or passwords.",
+      description: "Contact Employee EPF Care for PF, ESI, payroll, or employer compliance assistance in Hyderabad and across India. Do not include identity numbers or passwords.",
       path: "/contact",
       publicUrl: settings.publicUrl,
       jsonLd: page,
@@ -35,7 +35,7 @@ function ContactPage() {
   const map = settings.mapQuery.trim();
   return (
     <>
-      <PageHero kicker="Contact" title="Talk to the consultancy" lede="Send a question. A reference number comes back on this page." />
+      <PageHero kicker="Hyderabad · PAN India" title="Talk to the consultancy" lede="Choose whether you are an employee, employer, HR contact, or organisation, then select the service. A reference number comes back on this page." />
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 lg:grid-cols-5">
         <aside className="space-y-4 lg:col-span-2">
           <h2 className="font-display text-xl font-semibold text-navy">Published details</h2>

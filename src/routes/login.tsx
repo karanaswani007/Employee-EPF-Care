@@ -131,9 +131,9 @@ function LoginPage() {
   }
 
   const setupMessage = status?.setupHint === "incomplete"
-    ? "Initial admin setup is incomplete. Configure all four server values: INITIAL_ADMIN_EMAIL, INITIAL_ADMIN_NAME, INITIAL_ADMIN_PASSWORD (12–128 characters), and ADMIN_RECOVERY_PIN (six digits)."
+    ? "Initial admin setup is incomplete. Configure all four server values: INITIAL_ADMIN_EMAIL, INITIAL_ADMIN_NAME, INITIAL_ADMIN_PASSWORD (12–128 characters) and ADMIN_RECOVERY_PIN (six digits)."
     : status?.setupHint === "invalid"
-      ? "Initial admin setup values are invalid. Check the email, name, 12–128 character password, and six-digit recovery PIN."
+      ? "Initial admin setup values are invalid. Check the email, name, 12–128 character password and six-digit recovery PIN."
       : status?.setupHint === "blocked"
         ? "The database already contains staff accounts, so first-admin setup cannot claim an account. Sign in with an existing super admin or have the owner configure matching credentials."
         : status?.setupHint === "missing"
@@ -155,7 +155,7 @@ function LoginPage() {
           {mode === "login"
             ? "Use the individual email and password provided by your administrator."
             : mode === "reset"
-              ? "Enter your registered staff email, the six-digit recovery PIN, and a new password."
+              ? "Enter your registered staff email, the six-digit recovery PIN and a new password."
               : "Create a password account and explain why you need staff access. An existing admin must verify your request; a super admin assigns the role."}
         </p>
         {statusLoadError ? (

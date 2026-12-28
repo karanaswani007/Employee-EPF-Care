@@ -2,7 +2,7 @@
 name: xai-api
 description: >
   Call the xAI API (Grok) from this app's server code using the injected
-  XAI_API_KEY: chat/LLM features, image and video generation (Imagine), and
+  XAI_API_KEY: chat/LLM features, image and video generation (Imagine) and
   voice (text-to-speech). Use when the app needs any "AI" / "assistant" /
   "chatbot" / "Grok" functionality, runtime image/video generation, or speech.
   Triggers on "AI", "LLM", "chatbot", "assistant", "Grok", "xAI", "generate
@@ -44,7 +44,7 @@ The key unlocks the **full API surface**, not just chat:
 | `XAI_API_KEY` | server | Injected by the platform (preview and deploy). Never write, hardcode, or ask the user for it. |
 
 The key is **server-only**: read it with `process.env.XAI_API_KEY` inside
-`createServerFn` handlers / server code, never in client components, and never
+`createServerFn` handlers / server code, never in client components and never
 expose it via a `VITE_`-prefixed variable or an API response.
 
 It can be **absent** (rollout-gated). Degrade gracefully — check for it and
@@ -138,7 +138,7 @@ call — including ones triggered by anonymous visitors of the deployed app —
 degrades or breaks every other use of their key. Be careful with usage:
 
 - **Cap output** (`max_tokens`) and keep prompts small for visitor-facing
-  features. Image, and especially video, generation cost far more per call
+  features. Image and especially video, generation cost far more per call
   than chat.
 - **Never call the API in a loop, on every keystroke, or on page load** —
   make calls user-initiated (button press, form submit) and debounce.
@@ -146,7 +146,7 @@ degrades or breaks every other use of their key. Be careful with usage:
   the same content per visitor or per render.
 - **Gate expensive flows** — media generation in particular. On an app that
   already has sign-in, put them behind `authMiddleware` (see the **`auth`
-  skill**). Sign-in is off by default, and adding the middleware without it
+  skill**). Sign-in is off by default and adding the middleware without it
   breaks the deployed app (AGENTS.md §0.5) — so on an app without accounts, cap
   usage instead: user-initiated calls, small limits, cached results.
 - Don't add retry storms: on an API error, surface it; retry at most once.

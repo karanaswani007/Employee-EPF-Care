@@ -5,7 +5,7 @@
  *
  * `npm run dev`, `npm run build` and `npm run preview` all get the flag from
  * `scripts/with-app-env.mjs`, so they agree by construction — but a dev server
- * started outside npm (`npx vite dev`) does not, and the result is sign-in
+ * started outside npm (`npx vite dev`) does not and the result is sign-in
  * visible in the live preview and absent from the built output, or the reverse.
  *
  * The two sides compared:

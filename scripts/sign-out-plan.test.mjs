@@ -234,7 +234,7 @@ test("every sign-out bound comes from one rule", () => {
   assert.equal(signOutTimeoutMs(false), DEPLOYED_SIGN_OUT_TIMEOUT_MS);
 });
 
-test("the defaults are bounded, and deployed waits longer than preview", async (t) => {
+test("the defaults are bounded and deployed waits longer than preview", async (t) => {
   assert.ok(PREVIEW_SIGN_OUT_TIMEOUT_MS > 0 && PREVIEW_SIGN_OUT_TIMEOUT_MS <= 2000);
   assert.ok(DEPLOYED_SIGN_OUT_TIMEOUT_MS > PREVIEW_SIGN_OUT_TIMEOUT_MS);
   assert.ok(DEPLOYED_SIGN_OUT_TIMEOUT_MS <= 30_000);

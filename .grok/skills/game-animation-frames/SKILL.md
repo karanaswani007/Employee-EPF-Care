@@ -2,7 +2,7 @@
 name: game-animation-frames
 description: >
   Deep guide for game ANIMATION assets: motion cycles, action keyframes,
-  effect sequences, and animation sprite sheets — built around a
+  effect sequences and animation sprite sheets — built around a
   video-first pipeline. In this app-builder sandbox, execute via the
   video2dsprite / generate2dsprite skills (magenta + scripts), not ad-hoc
   ffmpeg. Use whenever generating anything that moves: walk/run cycles,

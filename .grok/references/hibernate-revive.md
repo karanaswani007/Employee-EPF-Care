@@ -1,4 +1,4 @@
-# Hibernate, revive, and follow-up turns
+# Hibernate, revive and follow-up turns
 
 `AGENTS.md` § "`/workspace/startup.sh`" holds the rules for the file itself.
 This is the surrounding lifecycle behaviour.

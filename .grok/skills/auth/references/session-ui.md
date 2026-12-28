@@ -1,4 +1,4 @@
-# Reading the user, protecting routes, and preventing flicker
+# Reading the user, protecting routes and preventing flicker
 
 ## When sign-in UI may render (hard rules)
 
@@ -9,7 +9,7 @@
   per-user rows). Requiring sign-in before fetching adds a click that changes
   nothing.
 - **A sign-in CTA may render only after the session check has RESOLVED to no
-  user** — never while `isPending` is true (no CTA flash on load), and never
+  user** — never while `isPending` is true (no CTA flash on load) and never
   as a reaction to a data error (the `app-data` skill's error mapping owns
   those states; only its `login` kind ever shows "Continue with Grok").
 - **In preview, gate identity signs the owner in with zero clicks** — a

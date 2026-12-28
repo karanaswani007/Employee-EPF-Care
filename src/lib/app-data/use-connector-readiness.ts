@@ -44,7 +44,7 @@ async function isConnectorReady(): Promise<boolean> {
  * sandbox's own `npm run preview`) is not framed by any preview, so no token
  * can ever arrive: the hook reports `not_embedded` without probing. Any framed
  * page probes, even when the parent origin cannot be resolved (empty referrer,
- * no `ancestorOrigins`): the token comes through the preview proxy, and the
+ * no `ancestorOrigins`): the token comes through the preview proxy and the
  * bridge event is only the faster signal.
  */
 export function useRefetchWhenConnectorReady(

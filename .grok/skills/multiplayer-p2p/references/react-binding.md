@@ -10,7 +10,7 @@ later requires remounting the component (key it on the room code).
 /**
  * React binding for P2PRoom. Identity and room id are captured once on mount
  * (useState initializers) so re-renders never tear down the mesh: the P2PRoom
- * instance lives exactly as long as the component that mounted it, and
+ * instance lives exactly as long as the component that mounted it and
  * changing `room`/`name` requires a remount (key the component on them).
  */
 import { useCallback, useEffect, useRef, useState } from "react";

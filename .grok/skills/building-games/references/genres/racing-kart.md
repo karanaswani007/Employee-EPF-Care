@@ -1,6 +1,6 @@
 # Genre Playbook — Arcade Racing / Kart
 
-Arcade racing (Mario Kart, not a sim) is about **forgiving, exciting handling**, satisfying **drift**, and correct **lap/checkpoint** logic. Default engine: **Three.js/Babylon.js** (3D) with a simple arcade car model — do **not** reach for a full rigid-body vehicle sim for a demo. Read `../threejs-foundational.md` first (delta time, follow camera, forward-axis convention, disposal).
+Arcade racing (Mario Kart, not a sim) is about **forgiving, exciting handling**, satisfying **drift** and correct **lap/checkpoint** logic. Default engine: **Three.js/Babylon.js** (3D) with a simple arcade car model — do **not** reach for a full rigid-body vehicle sim for a demo. Read `../threejs-foundational.md` first (delta time, follow camera, forward-axis convention, disposal).
 
 ---
 
@@ -12,13 +12,13 @@ Arcade racing (Mario Kart, not a sim) is about **forgiving, exciting handling**,
 4. **Checkpoints + lap counting** that can't be cheated by cutting the course.
 5. **A follow (chase) camera** and a HUD (speed, lap X/N, lap time).
 
-One car, one track, 3 laps, a lap timer, and drift-boost is a complete game. Add opponents (even simple waypoint-followers), items, and multiple tracks later. **Handling feel + drift are the whole genre — tune them first.**
+One car, one track, 3 laps, a lap timer and drift-boost is a complete game. Add opponents (even simple waypoint-followers), items and multiple tracks later. **Handling feel + drift are the whole genre — tune them first.**
 
 ---
 
 ## 2. Arcade handling (pseudo-physics, not a sim)
 
-Model the car as a point/box with a **heading (yaw)**, a **forward speed**, and a small amount of lateral slide. Avoid full tire-slip simulation.
+Model the car as a point/box with a **heading (yaw)**, a **forward speed** and a small amount of lateral slide. Avoid full tire-slip simulation.
 
 - **Acceleration:** `speed += throttle * accel * delta`, clamp to `maxSpeed`. Reverse/brake applies negative accel with a lower cap.
 - **Drag + rolling resistance:** each frame `speed *= (1 - drag*delta)` (and stronger when off throttle) so the car coasts to a stop. Add higher drag off-track (grass/sand) to punish going wide.
@@ -42,7 +42,7 @@ Model the car as a point/box with a **heading (yaw)**, a **forward speed**, and 
 - **Drift = temporarily reduce lateral grip** (let more sideways velocity survive) while the player holds a drift/handbrake button and steers, so the car slides through the corner with the nose pointing inward.
 - **Hop-then-drift (kart style):** a small hop initiates the drift; holding it while turning builds a **drift charge** over time.
 - **Mini-turbo / boost payoff:** the longer/tighter the drift, the bigger the speed boost on release (stage it: blue → orange sparks). This risk/reward loop *is* kart racing.
-- **Visual/audio feedback:** tire-skid marks (decals), drift particles/sparks that change color with charge, tire-screech sound, and a slight camera FOV kick on boost. Feedback sells the drift.
+- **Visual/audio feedback:** tire-skid marks (decals), drift particles/sparks that change color with charge, tire-screech sound and a slight camera FOV kick on boost. Feedback sells the drift.
 - **Countersteer feel:** while drifting, let the player modulate the slide angle with steering; snap back to grip smoothly on release (don't instantly zero the lateral velocity — lerp it).
 
 ---
@@ -52,7 +52,7 @@ Model the car as a point/box with a **heading (yaw)**, a **forward speed**, and 
 - **Place ordered checkpoints around the track** (invisible trigger volumes/gates), including a start/finish line. Store the count `N`.
 - **Require sequential passing:** track `nextCheckpoint`. A checkpoint only counts if it's the expected next one; passing them out of order (or driving backward) does nothing. This **prevents lap-skipping / reverse-cheesing** — the classic bug where crossing the finish line repeatedly racks up laps.
 - **Count a lap** only when the player crosses the finish line *after* hitting all checkpoints for that lap; then reset `nextCheckpoint` to 0.
-- **Detect crossing with trigger overlap** (AABB/sphere against the car), and for fast cars use a **swept/segment test** (did the car's path this frame cross the gate plane?) so you don't tunnel through a thin checkpoint at high speed.
+- **Detect crossing with trigger overlap** (AABB/sphere against the car) and for fast cars use a **swept/segment test** (did the car's path this frame cross the gate plane?) so you don't tunnel through a thin checkpoint at high speed.
 - **Respawn / rescue:** if the car flips, leaves the track, or stalls, respawn it at the **last passed checkpoint** facing forward. Also use checkpoints for "wrong way" detection.
 - **HUD:** current lap / total, current + best lap time, position. Freeze the timer at finish.
 

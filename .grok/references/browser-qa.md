@@ -11,13 +11,13 @@ Everything here runs **in the sandbox** against `http://127.0.0.1:8080` — it i
    `http://127.0.0.1:8080`, glance at the UI, screenshot if supported.
 2. **`web_fetch`** on that URL for an HTML-only check.
 3. **Playwright helper (preinstalled)** — one run loads desktop **and** mobile,
-   screenshots both, and prints a JSON verdict.
+   screenshots both and prints a JSON verdict.
 
 ```bash
 mkdir -p /workspace/screenshots
 node scripts/browser-smoke.mjs http://127.0.0.1:8080/ /workspace/screenshots/app-builder-preview.png
-# Writes app-builder-preview.png (desktop), -mobile.png, and .json (verdict).
-# Then Read BOTH PNGs in one batched read if you have an image tool, and iterate if either looks wrong.
+# Writes app-builder-preview.png (desktop), -mobile.png and .json (verdict).
+# Then Read BOTH PNGs in one batched read if you have an image tool and iterate if either looks wrong.
 ```
 
 One run audits desktop (1280×800) **and** mobile (390×844): two PNGs (mobile
@@ -107,7 +107,7 @@ the code it covers, not otherwise.
 throwing `eval` — rather than trusting the tick.
 
 The image build asserts the core verbs stay in the CLI's subcommand list.
-**Their arguments and flags are not checked** — they are upstream's, and
+**Their arguments and flags are not checked** — they are upstream's and
 upstream ships ~17 releases a month, so a manual here would be stale on arrival:
 if a command rejects what you typed, `agent-browser <cmd> --help` decides, not
 this file.

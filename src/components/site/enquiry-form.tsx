@@ -48,6 +48,11 @@ export function EnquiryForm({ services, source, defaultService, whatsapp = "", w
     if (requested && services.some((service) => service.slug === requested)) {
       setForm((current) => ({ ...current, serviceSlug: requested }));
     }
+    const requestedType = params.get("customerType");
+    const matchingType = customerTypes.find((type) => type === requestedType);
+    if (matchingType) {
+      setForm((current) => ({ ...current, customerType: matchingType }));
+    }
   }, [services]);
 
   function set<K extends keyof typeof form>(key: K, value: (typeof form)[K]) {

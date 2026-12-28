@@ -70,7 +70,7 @@ const PROC_NET_TCP = [
 ].join("\n");
 
 test("parseListenerInodes picks LISTEN sockets on the wanted port only", () => {
-  // 0x1F91 = 8081 (LISTEN), 0x1F90 = 8080, and the third row is ESTABLISHED.
+  // 0x1F91 = 8081 (LISTEN), 0x1F90 = 8080 and the third row is ESTABLISHED.
   assert.deepEqual(parseListenerInodes(PROC_NET_TCP, 8081), ["5551"]);
   assert.deepEqual(parseListenerInodes(PROC_NET_TCP, 8080), ["5552"]);
   assert.deepEqual(parseListenerInodes(PROC_NET_TCP, 9999), []);

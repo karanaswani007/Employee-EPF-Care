@@ -330,7 +330,7 @@ test("parseSmokeArgs env fallback and flag precedence", () => {
   );
 });
 
-test("derivedPaths handles .png, .PNG, and extensionless inputs", () => {
+test("derivedPaths handles .png, .PNG and extensionless inputs", () => {
   assert.deepEqual(derivedPaths("/workspace/shot.png"), {
     mobilePng: "/workspace/shot-mobile.png",
     verdictJson: "/workspace/shot.json",

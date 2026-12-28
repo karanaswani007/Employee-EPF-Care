@@ -2,11 +2,11 @@
 name: og
 description: >
   Share-link previews and app identity for apps on *.grok.me: the injector-owned
-  og:image card, the SVG favicon, and PWA icons for installable apps.
+  og:image card, the SVG favicon and PWA icons for installable apps.
   Use when scaffolding, renaming, or restyling the app — and for share /
   unfurl / OG / Twitter card questions. A custom 1200×630 card from the app's
   own art is the default — games of every kind (DOM board/word games
-  included), whimsical apps, creative tools, and brand-forward pages; only
+  included), whimsical apps, creative tools and brand-forward pages; only
   plain utilities keep the placeholder. Always run the brand-asset pass as a
   `task` subagent and never wait for it.
   Triggers on "share", "rename", "app name", "OG", "Open Graph",
@@ -19,12 +19,12 @@ metadata:
 user-invocable: false
 ---
 
-# Share cards, favicon, and app icons
+# Share cards, favicon and app icons
 
 A deployed app (`https://{name}.grok.me`) unfurls with a 1200×630 card; every app (preview included) shows a
 favicon in the tab. **Share-card `<meta>` tags are not authored in `__root.tsx`** — the injector
 (`scripts/grok-pwa-shared.mjs`) overwrites `og:*` and `twitter:card` on every HTML response. Identity data is
-the only thing anyone writes, and the pass writes all of it — dispatching, you seed none of it:
+the only thing anyone writes and the pass writes all of it — dispatching, you seed none of it:
 
 - `src/lib/og/site.json` — not pre-seeded, created only if needed: `{ "title", "type"?: "x:game", "card"?: "custom", "color"?: "RRGGBB" }`; title defaults to the host slug.
 - `public/og.jpg` — custom 1200×630 card (optional; placeholder otherwise)
@@ -63,9 +63,9 @@ enrich it; the pass reads them itself:
 
 Keep building. Stay sequential only if the user is art-directing or the art to reuse doesn't exist yet.
 
-**Never wait for it.** No `wait_tasks`, and **never `get_task_output` on the brand task**: reading a task's
-output consumes it, and a consumed task sends no completion notification, so the card's result — a failure
-included — would reach nobody. Answer as soon as the app renders; the pass wakes you later, and that turn is
+**Never wait for it.** No `wait_tasks` and **never `get_task_output` on the brand task**: reading a task's
+output consumes it and a consumed task sends no completion notification, so the card's result — a failure
+included — would reach nobody. Answer as soon as the app renders; the pass wakes you later and that turn is
 **one short sentence at most** — one that asks for a republish, since `public/og.jpg` ships in the build
 and a card that lands after a publish never reaches the live app on its own:
 "Added the share card — publish again if you already did." / "The card failed; the default one stands."

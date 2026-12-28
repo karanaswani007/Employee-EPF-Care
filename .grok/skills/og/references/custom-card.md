@@ -1,6 +1,6 @@
 # Custom card: generate `public/og.jpg`
 
-For prompt-craft, composition, and blind read-back verification, follow the
+For prompt-craft, composition and blind read-back verification, follow the
 `imagine` and `game-asset-core` skills — this file owns the **card-specific**
 contract only (size, lockup, wiring).
 
@@ -26,7 +26,7 @@ contract only (size, lockup, wiring).
      (see the `xai-api` skill). 2mp 2:1 is 1984×992; normalize then trims
      only ~2.4% per side and nothing vertical.
 
-   Build the prompt from the app's theme, palette, and characters. If the
+   Build the prompt from the app's theme, palette and characters. If the
    app already has a key generated asset (hero sprite, title scene), pass
    its `file_path` into `imagine_image_to_image` so the card matches in-game art —
    same 16:9 + check-the-output rule applies.
@@ -48,7 +48,7 @@ contract only (size, lockup, wiring).
      nothing vertical and ~2.4% per side. The crop turns destructive when
      the canvas comes back off-ratio — an edit that pinned to its input's
      ratio, or a model miss — so **check the raw canvas dimensions before
-     cropping**, and re-ratio first if it isn't ~16:9 or 2:1.
+     cropping** and re-ratio first if it isn't ~16:9 or 2:1.
 3. **Verify glyphs *and* layout on read-back** (see `imagine` / `game-asset-core`
    for the blind-describe loop). On a garble or layout miss, **regenerate with a
    corrected prompt** — never try to move a logo with `imagine_image_to_image` (frame
@@ -62,7 +62,7 @@ contract only (size, lockup, wiring).
 4. **Normalize to exactly 1200×630 JPEG** with the baked-in ffmpeg (cover-crop —
    from 16:9 this shaves ~3% top/bottom; from 2:1 ~2.4% per side and
    nothing vertical). **JPEG, not PNG**: the card is
-   photographic generative art, and a PNG of it lands at 1–2 MB — heavy
+   photographic generative art and a PNG of it lands at 1–2 MB — heavy
    enough that link scrapers (X card previews included) time out or skip the
    image, so the card silently fails to unfurl. JPEG at this quality is
    ~150–300 KB with no visible loss at unfurl size:
@@ -75,7 +75,7 @@ contract only (size, lockup, wiring).
    ```
 
 5. **Tell the injector the card is custom** — set `"card": "custom"` in
-   `src/lib/og/site.json`, handed over the same way, and keep `public/og.jpg`:
+   `src/lib/og/site.json`, handed over the same way and keep `public/og.jpg`:
 
    ```sh
    node scripts/write-atomic.mjs /workspace/.grok/site.json.tmp src/lib/og/site.json

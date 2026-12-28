@@ -340,7 +340,7 @@ export function SettingsPanel() {
   }
   return (
     <Panel title="Website settings">
-      <p className="mb-4 max-w-2xl text-sm text-muted">Leave phone, WhatsApp, email, and address blank until they are verified. The public site hides empty contact details.</p>
+      <p className="mb-4 max-w-2xl text-sm text-muted">Leave phone, WhatsApp, email and address blank until they are verified. The public site hides empty contact details.</p>
       <Notice error={error} />
       {saved ? <p className="mb-3 text-sm text-ok">Saved.</p> : null}
       <form className="grid max-w-3xl gap-3" onSubmit={(event) => {
@@ -639,7 +639,7 @@ export function TeamPanel() {
   return (
     <>
       <Panel title="Team">
-        <p className="mb-4 max-w-2xl text-sm text-muted">Create staff accounts, assign or change roles, and pause access. Access requests must be verified before a role is assigned.</p>
+        <p className="mb-4 max-w-2xl text-sm text-muted">Create staff accounts, assign or change roles and pause access. Access requests must be verified before a role is assigned.</p>
         <Notice error={error} />
         {created ? <p role="status" className="mb-4 text-sm text-ok">{created}</p> : null}
         <form className="mb-6 grid max-w-3xl gap-3 rounded-xl border border-line bg-paper p-4 sm:grid-cols-2" onSubmit={createAccount}>

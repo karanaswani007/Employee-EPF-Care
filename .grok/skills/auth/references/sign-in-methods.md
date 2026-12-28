@@ -36,7 +36,7 @@ Use **only** these three — no other method is supported:
   host/port).
 
 Do **NOT** add or use anything else: no other social / OAuth providers (GitHub,
-Apple, Discord, Microsoft, Facebook, …), and no magic links, passkeys, one-time
+Apple, Discord, Microsoft, Facebook, …) and no magic links, passkeys, one-time
 codes / OTP, phone / SMS, or anonymous sign-in.
 
 ## Security model (already handled — don't undo it)
@@ -46,7 +46,7 @@ codes / OTP, phone / SMS, or anonymous sign-in.
   id/secret and names the upstream it wants via each provider's `idp` hint. The
   broker forwards straight to Google/X. Users never see the broker.
 - **`__Host-` cookies + `trustedOrigins`**: a sibling `*.grok.me` app can't toss a
-  `Domain=.grok.me` cookie, and Better Auth rejects cross-origin `/api/auth`
+  `Domain=.grok.me` cookie and Better Auth rejects cross-origin `/api/auth`
   calls.
 - **Sibling isolation**: `authMiddleware` rejects scripted cross-site/same-site
   requests (Fetch-Metadata), so a sibling can't ride this app's session cookie

@@ -398,7 +398,7 @@ def build_prompt(
             result = (
                 f"A {rows}x{cols} pixel art animation sheet of a top-down RPG hero performing '{mode}'. "
                 f"CHARACTER: {prompt}. "
-                "Same character identity, costume, palette, and body scale in every cell. "
+                "Same character identity, costume, palette and body scale in every cell. "
                 "Body-only unless the mode is intentionally FX/projectile/impact. "
                 "Centered in each cell with solid magenta (#FF00FF) margins; nothing crosses cell edges. "
                 f"{CHAR_STYLE}"
@@ -434,7 +434,7 @@ def build_prompt(
                 f"A {rows}x{cols} pixel art animation sheet of a top-down RPG NPC performing '{mode}'. "
                 f"ROLE: {role_desc}. "
                 f"VISUAL DETAILS: {prompt}. "
-                "Same NPC identity, costume, palette, and body scale in every cell. "
+                "Same NPC identity, costume, palette and body scale in every cell. "
                 "Centered in each cell with solid magenta (#FF00FF) margins; nothing crosses cell edges. "
                 f"{CHAR_STYLE}"
             )
@@ -975,7 +975,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    subparsers.add_parser("list-options", help="Print supported targets, modes, and NPC roles.")
+    subparsers.add_parser("list-options", help="Print supported targets, modes and NPC roles.")
 
     build_prompt_parser = subparsers.add_parser("build-prompt", help="Build a generation prompt.")
     build_prompt_parser.add_argument("--target", required=True, choices=sorted(TARGET_MODES))

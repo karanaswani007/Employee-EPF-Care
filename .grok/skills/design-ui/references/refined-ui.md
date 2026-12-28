@@ -1,6 +1,6 @@
 # Refined UI (product chrome and overlays)
 
-Build interfaces that feel **intentional, calm, and expensive** — tight typography, restrained color, concentric radii, and fluid spacing. Prefer systems over one-off styles.
+Build interfaces that feel **intentional, calm and expensive** — tight typography, restrained color, concentric radii and fluid spacing. Prefer systems over one-off styles.
 
 ## Scope
 
@@ -9,7 +9,7 @@ Build interfaces that feel **intentional, calm, and expensive** — tight typogr
 - Start / title / menu surfaces layered over a game or app
 - Overlay HUD and status chrome (score, health, timers, objectives)
 - Pause, settings, win/lose, modals, sheets, toasts, on-screen controls
-- Marketing-adjacent panels, cards, nav, footers, and form chrome in Build outputs
+- Marketing-adjacent panels, cards, nav, footers and form chrome in Build outputs
 - Design tokens, type scales, radius scales, spacing, borders, shadows, motion on those surfaces
 
 **Out of scope**
@@ -172,7 +172,7 @@ Never set the same radius on parent and padded child.
 **Pairing**
 
 - Prefer a **single family** with strong weight contrast for cohesion (system UI stacks are fine), **or** a restrained display + body pairing where display is used only for hero / title treatments
-- Mono only for code, stats, and tabular IDs — not body paragraphs
+- Mono only for code, stats and tabular IDs — not body paragraphs
 
 **Weights (typical scale)**
 
@@ -214,7 +214,7 @@ Never set the same radius on parent and padded child.
 
 ## Components (product chrome)
 
-**Default to [shadcn/ui](https://ui.shadcn.com/).** Prefer official components from the registry over hand-rolled buttons, inputs, dialogs, menus, sheets, cards, tabs, badges, tooltips, selects, and form chrome. Docs and catalog: https://ui.shadcn.com/ and https://ui.shadcn.com/docs/components.
+**Default to [shadcn/ui](https://ui.shadcn.com/).** Prefer official components from the registry over hand-rolled buttons, inputs, dialogs, menus, sheets, cards, tabs, badges, tooltips, selects and form chrome. Docs and catalog: https://ui.shadcn.com/ and https://ui.shadcn.com/docs/components.
 
 ### Setup (when the project can use React + Tailwind)
 

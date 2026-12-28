@@ -1,15 +1,15 @@
 # Layered Raster Map Contract
 
-Use this contract for hand-painted or generated 2D RPG scenes, monster-taming exploration maps, shrine/town/dungeon maps, and any top-down scene where actors must interact with props.
+Use this contract for hand-painted or generated 2D RPG scenes, monster-taming exploration maps, shrine/town/dungeon maps and any top-down scene where actors must interact with props.
 
 ## Layer Types
 
 1. `base`: one raster image containing only terrain and ground-level details.
 2. `props`: transparent sprites anchored in map coordinates.
-3. `actors`: player, NPCs, monsters, pickups, and moving objects.
+3. `actors`: player, NPCs, monsters, pickups and moving objects.
 4. `foreground`: optional transparent sprites that must cover actors.
 5. `collision`: structured metadata, not pixels.
-6. `zones`: structured metadata for encounters, rest, triggers, exits, and dialogue.
+6. `zones`: structured metadata for encounters, rest, triggers, exits and dialogue.
 7. `preview`: flattened QA artifact only.
 
 ## Base Map Prompt Pattern
@@ -20,8 +20,8 @@ Default to clean HD maps for gameplay readability unless the user explicitly ask
 Create a clean hand-painted top-down 2D RPG game map.
 This is a BASE GROUND MAP ONLY for a layered raster exploration scene.
 Style: clean HD game asset style, sharp readable terrain shapes, crisp silhouettes, smooth painted surfaces, low texture noise, controlled accent lighting.
-Do not make pixel art. Avoid chunky pixels, retro dithering, noisy microtexture, tiny debris, clutter, blurry painterly mush, and over-detailed grime.
-Include terrain, paths, grass/water/floor materials, ground markings, floor patterns, and flat anchor pads.
+Do not make pixel art. Avoid chunky pixels, retro dithering, noisy microtexture, tiny debris, clutter, blurry painterly mush and over-detailed grime.
+Include terrain, paths, grass/water/floor materials, ground markings, floor patterns and flat anchor pads.
 Do not include tall collidable objects: no buildings, gates, fences, lanterns, trees, signs, barrels, NPCs, monsters, UI, or text.
 Leave clear empty spaces where props will be placed later.
 Make walkable paths and zone boundaries easy to trace.
@@ -45,7 +45,7 @@ For generated layered raster maps, use a dressed reference pass before final pro
 1. Generate the base as ground-only terrain.
 2. Hand the base to built-in `imagine_image_to_image` as a real reference: pass its sandbox `file_path` to `imagine_image_to_image`. Also call `read_file` so you can see it. Do not expect a filesystem path in the prompt, or the image merely being visible in conversation, to work as the visual reference.
 3. Ask for a dressed-reference version of the same map by adding props only.
-4. Preserve exact camera, framing, dimensions, terrain, paths, water, anchor pads, collision-relevant boundaries, and map edges.
+4. Preserve exact camera, framing, dimensions, terrain, paths, water, anchor pads, collision-relevant boundaries and map edges.
 5. Use the dressed reference to choose prop identities and placement coordinates, but compose the final runtime preview from the original base plus extracted transparent props.
 
 The dressed reference is a planning artifact. Do not ship it as the only runtime map when props need collision, y-sort, occlusion, or reuse.
@@ -55,10 +55,10 @@ Prompt shape:
 ```text
 Use the provided reference image as the exact base map reference.
 Create a dressed-reference version of the same map by adding props only.
-Preserve exactly: camera, framing, image size, terrain, paths, water, anchor pads, rocks, map boundaries, and all walkable routes.
+Preserve exactly: camera, framing, image size, terrain, paths, water, anchor pads, rocks, map boundaries and all walkable routes.
 Do not crop, zoom, rotate, repaint, or redesign the terrain.
 Add these props naturally on top of the existing map: <list>.
-Props should feel intentionally placed along paths, landmarks, encounter-zone edges, rest points, and entrances.
+Props should feel intentionally placed along paths, landmarks, encounter-zone edges, rest points and entrances.
 No UI, no text, no labels, no watermark.
 ```
 
@@ -168,8 +168,8 @@ Guidelines:
 
 - Use blockers for prop bases, not full sprite silhouettes.
 - Keep entrances open by testing path centers.
-- Use ellipses for lanterns, rocks, trees, and basins.
-- Use rectangles for fences, walls, buildings, gates, bridges, and posts.
+- Use ellipses for lanterns, rocks, trees and basins.
+- Use rectangles for fences, walls, buildings, gates, bridges and posts.
 - Use polygons only when rects/ellipses produce poor walkability.
 
 ## Preview Composition

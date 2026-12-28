@@ -1,6 +1,6 @@
 /**
  * Dev/preview (Vite) half of the platform PWA chrome: serves the ?install=1
- * tutorial and the per-app manifest, and injects missing PWA head tags into
+ * tutorial and the per-app manifest and injects missing PWA head tags into
  * app documents. The deployed-app half lives in server/middleware/grok-pwa.ts;
  * both share scripts/grok-pwa-shared.mjs.
  */
@@ -180,7 +180,7 @@ export function grokPwaPlugin() {
     configurePreviewServer(server) {
       serveGrokPwa(server.middlewares);
       // Post-hook: preview registers compression between the direct hooks and
-      // the post-hooks, and the injector must wrap AFTER compression so it
+      // the post-hooks and the injector must wrap AFTER compression so it
       // sees plaintext HTML (compression then compresses the injected output).
       return () => {
         wrapHtmlResponses(server.middlewares, root);

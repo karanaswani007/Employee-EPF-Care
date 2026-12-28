@@ -49,7 +49,7 @@ def load_props(data: Any) -> list[dict[str, Any]]:
             return merged
     raise ValueError(
         "Placement JSON must be a list or an object with a 'props', "
-        "'foreground', and/or 'objects' list."
+        "'foreground' and/or 'objects' list."
     )
 
 

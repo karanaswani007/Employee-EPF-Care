@@ -25,7 +25,7 @@ Full guides + snippets: the **`neon` skill** (database) and the **`auth` skill**
   (`npm run build` runs `npm run db:migrate`, so Vercel ships with the schema
   ready) and to the **PGLite** preview automatically on startup.
 - Add the app's tables as ordered files (`migrations/0002_*.sql`), not inline.
-- An app that needs no database adds no `.sql` file, and then no migration runs
+- An app that needs no database adds no `.sql` file and then no migration runs
   anywhere.
 - The Better Auth schema sits outside that scope in `migrations/auth/` (neither
   applier descends into it); the `auth` skill's "Turning sign-in on" copies it

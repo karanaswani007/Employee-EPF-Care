@@ -48,7 +48,7 @@ Copy this file as-is (or adapt it — it is yours, not part of the kit):
  * skill); the client side lives in `@/lib/multiplayer`.
  *
  * The GET poll is the whole peer lifecycle: the first poll (since=0) IS the
- * join — it registers the peer, returns the roster, and prunes stale rows.
+ * join — it registers the peer, returns the roster and prunes stale rows.
  * Peer ids are random per mount, so a fresh inbox never has old signals to
  * skip and no join/cursor handshake is needed.
  */
@@ -145,7 +145,7 @@ async function touchPeer(sql: Sql, room: string, peer: string, name: string) {
 
 /**
  * Rows are ephemeral; GC rides the polls instead of a cron: joins (since=0)
- * always prune, and ~2% of all other polls do too — so a busy room whose
+ * always prune and ~2% of all other polls do too — so a busy room whose
  * cursors always advance still gets swept, without every heartbeat paying
  * the two DELETEs.
  */
@@ -167,7 +167,7 @@ function json(body: unknown, status = 200): Response {
   });
 }
 
-/** GET /api/rtc?room&peer&name&since — join (since=0), heartbeat, and inbox. */
+/** GET /api/rtc?room&peer&name&since — join (since=0), heartbeat and inbox. */
 async function handleGet(url: URL): Promise<Response> {
   const parsed = z
     .object({

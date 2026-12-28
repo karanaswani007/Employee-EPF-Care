@@ -8,7 +8,7 @@ building and never waits, so everything below is yours to get right unobserved.
 
 `touch /workspace/.grok/og-pending` before generating and again before each
 `imagine_*` call — while that marker is fresh `brand-check.mjs` suppresses the
-missing-card warnings the parent would otherwise act on, and it goes stale after
+missing-card warnings the parent would otherwise act on and it goes stale after
 10 minutes so a killed pass cannot silence the check forever.
 `rm -f /workspace/.grok/og-pending` on every exit path, success or not.
 
@@ -17,7 +17,7 @@ missing-card warnings the parent would otherwise act on, and it goes stale after
 `public/og.jpg`, `public/x-banner.jpg` and `src/lib/og/site.json` alike. The
 parent may be mid-`npm run build` and would then read a half-written JPEG. Write
 to a staged path under `/workspace/.grok/` — never inside `public/`, which
-`vite build` copies verbatim into the deployed app, and never on another
+`vite build` copies verbatim into the deployed app and never on another
 filesystem such as `/tmp`, where the hand-over cannot be a rename — then:
 
 ```sh
@@ -40,7 +40,7 @@ missing `public/og.jpg` as a failure whatever kind of app this is, because
 producing one is what this pass is normally for.
 
 **The one exception**: a pass launched for a plain utility that keeps the
-`og.grok.me` card (favicon, PWA icons, and title only — SKILL.md § "Decide:
+`og.grok.me` card (favicon, PWA icons and title only — SKILL.md § "Decide:
 which card this app gets") is not there to produce a card, so it adds
 `--placeholder-ok` and the missing card is then the expected verdict rather than
 a failure:

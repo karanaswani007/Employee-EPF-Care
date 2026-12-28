@@ -17,9 +17,9 @@ Grid-based puzzlers (Bejeweled/Candy Crush match-3, Tetris) live or die on **a c
 2. **Swap two adjacent gems** (click-click or drag); the swap is only legal if it creates a match.
 3. **Match detection** (3+ in a row/column) → clear.
 4. **Gravity** (gems above fall into gaps) + **refill** (new gems drop from the top).
-5. **Cascades** (chain reactions) scored with a multiplier, and a score/moves HUD.
+5. **Cascades** (chain reactions) scored with a multiplier and a score/moves HUD.
 
-That's a complete match-3. Add special gems, objectives, and levels later.
+That's a complete match-3. Add special gems, objectives and levels later.
 
 ## A2. Match detection
 - **Scan rows and columns for runs of ≥3 identical colors.** The simplest robust method: for each cell, count consecutive same-color horizontally and vertically; mark any run of length ≥3. Collect all marked cells into a set (so an L/T shape counts once).
@@ -45,13 +45,13 @@ That's a complete match-3. Add special gems, objectives, and levels later.
 4. **Line clears** (full rows removed, rows above shift down) + scoring.
 5. **Spawn next piece; game over** when a new piece can't spawn.
 
-Guideline-quality Tetris additionally needs: **7-bag randomizer**, **SRS rotation + wall kicks**, **lock delay**, ghost piece, hold, and a next-queue. Do these — they're what players expect.
+Guideline-quality Tetris additionally needs: **7-bag randomizer**, **SRS rotation + wall kicks**, **lock delay**, ghost piece, hold and a next-queue. Do these — they're what players expect.
 
 ## B2. Data model & collision
 - Represent each piece as a set of 4 cell offsets for its current rotation state, plus a board position `(x, y)`. The board is `grid[row][col]`.
 - **Collision test:** a move/rotation is valid iff every one of the piece's 4 cells is in-bounds and lands on an empty board cell. Check *before* committing any move.
 - **Move/rotate = test the target; if valid, apply; else reject** (rotation additionally tries wall kicks, below).
-- **Line clear:** find full rows, remove them, shift everything above down, and clear the freed top rows. Award by lines cleared at once (1=Single … 4=Tetris) — Tetris (4) scores far more, incentivizing well-building.
+- **Line clear:** find full rows, remove them, shift everything above down and clear the freed top rows. Award by lines cleared at once (1=Single … 4=Tetris) — Tetris (4) scores far more, incentivizing well-building.
 
 ## B3. Randomizer, gravity, lock delay
 - **7-bag randomizer (mandatory for modern feel):** shuffle a bag of all 7 pieces, deal them out, refill/reshuffle when empty. Guarantees no long droughts and no floods of one piece. Pure random feels bad.
@@ -121,7 +121,7 @@ L->0:  (0,0) (+1,0) (-2,0) (+1,-2) (-2,+1)
 ---
 
 ## Sources
-- Hard Drop Tetris Wiki — SRS (spawn, rotation, and the verbatim wall-kick tables above): https://harddrop.com/wiki/SRS
+- Hard Drop Tetris Wiki — SRS (spawn, rotation and the verbatim wall-kick tables above): https://harddrop.com/wiki/SRS
 - Hard Drop Tetris Wiki — Wall kick: https://harddrop.com/wiki/Wall_kick
 - Hard Drop Tetris Wiki — Lock delay: https://harddrop.com/wiki/Lock_delay
 - Hard Drop Tetris Wiki — Random Generator (7-bag): https://harddrop.com/wiki/Random_Generator

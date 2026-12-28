@@ -3,9 +3,9 @@ name: imagine-grok-build
 description: >
   How to use the Imagine tools in Grok Build: imagine_text_to_image,
   imagine_image_to_image, imagine_reference_to_image, imagine_text_to_video,
-  imagine_image_to_video, imagine_reference_to_video, and render_file for chat
+  imagine_image_to_video, imagine_reference_to_video and render_file for chat
   previews. When to build a visual with code instead of generating it,
-  prompt-craft, reference-first handling of real people, factual grounding, and
+  prompt-craft, reference-first handling of real people, factual grounding and
   asset-consistency. Load this whenever generating or editing an image or video
   is on the table. Tool-usage-driven, not triggered by a user merely mentioning
   images.
@@ -54,14 +54,14 @@ edit / animate → pass prior file_path(s) into image_to_* / reference_to_*
 
 ## Build accurate visuals with code, not the image tools
 
-1. **Image models are unreliable at exact text, numbers, and structure.** They can handle short text or a simple layout, but they often garble words, invent numbers, draw chart bars that match no data, or point diagram arrows nowhere, and the more that has to be exact, the worse they do. A detailed prompt doesn't make it dependable, and another `imagine_image_to_image` edit usually won't fix it. So when a result needs specific text, data, or structure to be correct (charts from real numbers, labeled or technical diagrams, math explainers, tables, screens with real copy), construct the asset with code, where you control the exact content. Prefer HTML and CSS, which give much better layout, typography, and polish than Python plotting. When only the look matters (photos, illustrations, characters, scenes, decorative art), the image tools are the right choice. Which one fits depends on what the output needs to get right, not on how the request is worded.
+1. **Image models are unreliable at exact text, numbers and structure.** They can handle short text or a simple layout, but they often garble words, invent numbers, draw chart bars that match no data, or point diagram arrows nowhere and the more that has to be exact, the worse they do. A detailed prompt doesn't make it dependable and another `imagine_image_to_image` edit usually won't fix it. So when a result needs specific text, data, or structure to be correct (charts from real numbers, labeled or technical diagrams, math explainers, tables, screens with real copy), construct the asset with code, where you control the exact content. Prefer HTML and CSS, which give much better layout, typography and polish than Python plotting. When only the look matters (photos, illustrations, characters, scenes, decorative art), the image tools are the right choice. Which one fits depends on what the output needs to get right, not on how the request is worded.
 
 ## Verifying discrete accuracy (loop)
 
 When the output must get specific text, numbers, data, or structure right, don't trust the first result - verify it in a loop:
 
 1. Produce the result (generate, or per *Build accurate visuals with code*, construct it in code).
-2. Inspect the actual output - use `read_file` (image understanding) on the result path - and confirm every word, number, label, and structural detail matches the requirement, and that nothing overlaps, clips, or runs off-canvas.
+2. Inspect the actual output - use `read_file` (image understanding) on the result path - and confirm every word, number, label and structural detail matches the requirement and that nothing overlaps, clips, or runs off-canvas.
 3. If anything is wrong, fix and re-verify:
    - Garbled text, invented numbers, or broken layout from an image model? Don't just re-prompt - it will likely garble it again. Rebuild it with code.
    - Overlapping or clipped elements in code-built output? Re-lay-out with auto-layout (HTML/CSS) rather than nudging coordinates by hand.
@@ -70,9 +70,9 @@ When the output must get specific text, numbers, data, or structure right, don't
 
 ## Core Principles
 
-1. **You own the prompt.** If the user gives a detailed prompt or asks you to use theirs, use it verbatim. Otherwise craft the final prompt: front-load the subject, give strong high-level direction for mood, composition, lighting, and style without over-specifying every detail, write natural prose rather than keyword tags, and describe positively instead of using negative prompts. For edits, describe only what changes. Target 2-5 sentences.
-2. **Reference-first for real people.** Never use pure text-to-image for a named real person or group, including face swaps, posters, cartoons, and cinematic or editorial depictions. Use `imagine_image_to_image` **with a real reference path** instead, and never produce non-consensual, sexualized, or minor-involving likenesses. See Real People and References for the procedure.
-3. **Ground facts with search first.** If any part of the request depends on a real-world fact, identity, brand or product, place, event, or top/latest/current result, search the web before generating and put the actual verified details into the prompt. Don't rely on memory, and don't write vague placeholders like "the current president"; write the verified name.
+1. **You own the prompt.** If the user gives a detailed prompt or asks you to use theirs, use it verbatim. Otherwise craft the final prompt: front-load the subject, give strong high-level direction for mood, composition, lighting and style without over-specifying every detail, write natural prose rather than keyword tags and describe positively instead of using negative prompts. For edits, describe only what changes. Target 2-5 sentences.
+2. **Reference-first for real people.** Never use pure text-to-image for a named real person or group, including face swaps, posters, cartoons and cinematic or editorial depictions. Use `imagine_image_to_image` **with a real reference path** instead and never produce non-consensual, sexualized, or minor-involving likenesses. See Real People and References for the procedure.
+3. **Ground facts with search first.** If any part of the request depends on a real-world fact, identity, brand or product, place, event, or top/latest/current result, search the web before generating and put the actual verified details into the prompt. Don't rely on memory and don't write vague placeholders like "the current president"; write the verified name.
 4. **Reuse a base for consistency.** When the same character, object, or setting must appear across multiple images, generate one base with `imagine_text_to_image`, keep its `file_path`, then pass that path to `imagine_image_to_image` for every variation. Don't re-run text-to-image from scratch for a recurring subject.
 5. **Handle failures gracefully.** On a moderation or safety block, stop; don't retry and don't paraphrase the prompt to evade the filter. Tell the user it was blocked and offer a different direction. If a reference is weak or a result looks off-target, say so and ask for an upload or redirect rather than silently iterating.
 6. **Plan multi-step workflows.** Sequence the steps; only parallelize generations that belong to the same step.
@@ -191,7 +191,7 @@ Describe, roughly in this order: **subject -> action/pose -> setting -> style ->
 - For your own QC and scripts, `read_file` / shell on that path.
 
 Game sprites and maps have their own pipelines — follow `generate2dsprite`,
-`video2dsprite`, and `generate2dmap` for those.
+`video2dsprite` and `generate2dmap` for those.
 
 ## Failure modes to avoid
 

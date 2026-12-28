@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowRight, Check, MapPin, MessageCircle, Pause, Phone, Play, ShieldCheck } from "lucide-react";
 import { useState } from "react";
-import { lines, parseProcess } from "@/lib/site/format";
+import { lines, parseProcess, safeImageUrl, telHref, whatsappHref } from "@/lib/site/format";
 import { btn } from "@/lib/site/ui";
 import type { FaqItem, NavData, PostCard, ServiceCard, Testimonial } from "@/lib/site/types";
 import { CheckList, FaqList } from "./chrome";
@@ -30,6 +30,11 @@ export function HomePage({
 }) {
   const settings = nav.settings;
   const steps = parseProcess(settings.processJson);
+  const phone = telHref(settings.phone);
+  const whatsapp = whatsappHref(settings.whatsapp, settings.whatsappMessage);
+  const founderPhoto = safeImageUrl(settings.founderPhoto);
+  const employeeServiceSlugs = ["pf-consultant-hyderabad", "pf-withdrawal-assistance", "pf-transfer-assistance", "pf-delinking-hyderabad", "epfo-claim-rejection-hyderabad", "private-pf-trust-consultancy"];
+  const employerServiceSlugs = ["pf-esi-employer-services-hyderabad", "employer-compliance", "esi-consultant-hyderabad", "payroll-management", "labour-law-statutory-compliance", "business-corporate-compliance"];
   return (
     <>
       <section className="home-hero">
@@ -46,6 +51,8 @@ export function HomePage({
                 {settings.ctaPrimary} <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link to="/contact" className={btn("secondary")}>{settings.ctaSecondary}</Link>
+              {phone ? <a href={phone} className={btn("secondary")}><Phone className="h-4 w-4" aria-hidden="true" /> Call now</a> : null}
+              {whatsapp ? <a href={whatsapp} className={btn("secondary")}><MessageCircle className="h-4 w-4" aria-hidden="true" /> WhatsApp</a> : null}
             </div>
           </div>
           <HeroPanel />
@@ -53,6 +60,39 @@ export function HomePage({
       </section>
 
       <CompanyLogoMarquee />
+
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:py-16" aria-labelledby="local-service-title">
+        <div className="rounded-3xl border border-line bg-paper p-6 sm:p-8">
+          <div className="flex items-start gap-3">
+            <MapPin className="mt-1 h-6 w-6 shrink-0 text-royal" aria-hidden="true" />
+            <div>
+              <p className="text-sm font-semibold text-royal">Hyderabad is our primary market</p>
+              <h2 id="local-service-title" className="mt-1 font-display text-2xl font-semibold text-navy sm:text-3xl">
+                Local understanding. Support across India.
+              </h2>
+              <p className="mt-3 max-w-3xl leading-7 text-muted">
+                Get independent help with PF, EPFO, ESI, payroll and employer compliance in Hyderabad. We also accept enquiries from employees and organisations in other Indian cities.
+              </p>
+            </div>
+          </div>
+          <div className="mt-7 grid gap-5 md:grid-cols-2">
+            <ServiceAudience
+              title="For employees"
+              description="Withdrawal, transfer, UAN and KYC, PF delinking, private trust, pension and claim rejection questions."
+              slugs={employeeServiceSlugs}
+              services={nav.services}
+              customerType="Individual Employee"
+            />
+            <ServiceAudience
+              title="For employers & organisations"
+              description="PF and ESI registration, ECR workflow, payroll, employee records, statutory returns and HR support."
+              slugs={employerServiceSlugs}
+              services={nav.services}
+              customerType="Employer"
+            />
+          </div>
+        </div>
+      </section>
 
       <section className="border-y border-line bg-paper" aria-label="Featured services">
         <div className="mx-auto grid max-w-6xl grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
@@ -118,11 +158,25 @@ export function HomePage({
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-14">
-        <div className="rounded-2xl border border-line bg-card p-6 sm:p-8">
-          <p className="text-sm font-semibold text-royal">{settings.founderRole}</p>
-          <h2 className="mt-1 font-display text-3xl font-semibold text-navy">{settings.founderName}</h2>
-          <p className="mt-4 max-w-3xl text-base leading-7">{settings.founderBio}</p>
+      <section className="mx-auto max-w-6xl px-4 py-14" aria-labelledby="founder-title">
+        <div className={`grid items-center gap-6 rounded-2xl border border-line bg-paper p-6 shadow-card sm:p-8 ${founderPhoto ? "sm:grid-cols-[176px_minmax(0,1fr)]" : ""}`}>
+          {founderPhoto ? (
+            <img src={founderPhoto} alt={`${settings.founderName}, ${settings.founderRole}`} className="mx-auto h-44 w-44 rounded-2xl object-cover" loading="lazy" decoding="async" />
+          ) : null}
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="text-sm font-semibold text-royal">{settings.founderRole}</p>
+              <span className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-line bg-card px-3 text-xs font-semibold text-muted">
+                <MapPin className="h-3.5 w-3.5 text-royal" aria-hidden="true" />
+                Hyderabad · PAN India
+              </span>
+            </div>
+            <h2 id="founder-title" className="mt-2 font-display text-3xl font-semibold text-navy sm:text-4xl">{settings.founderName}</h2>
+            <p className="mt-4 max-w-3xl text-base leading-7 text-ink">{settings.founderBio}</p>
+            <Link to="/about" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-royal hover:underline">
+              Meet the founder <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -200,6 +254,44 @@ export function HomePage({
   );
 }
 
+function ServiceAudience({
+  title,
+  description,
+  slugs,
+  services,
+  customerType,
+}: {
+  title: string;
+  description: string;
+  slugs: string[];
+  services: NavData["services"];
+  customerType: string;
+}) {
+  const cards = slugs.flatMap((slug) => {
+    const service = services.find((item) => item.slug === slug);
+    return service ? [service] : [];
+  });
+  return (
+    <article className="rounded-2xl border border-line bg-card p-5">
+      <h3 className="font-display text-xl font-semibold text-navy">{title}</h3>
+      <p className="mt-2 text-sm leading-6 text-muted">{description}</p>
+      <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+        {cards.map((service) => (
+          <li key={service.slug}>
+            <Link to="/services/$slug" params={{ slug: service.slug }} className="flex min-h-11 items-center gap-2 rounded-lg border border-line px-3 py-2 text-sm font-semibold text-ink hover:border-royal hover:text-royal">
+              <ServiceIcon name={service.icon} className="h-4 w-4 shrink-0 text-royal" />
+              <span>{service.title}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <a href={`/enquiry?customerType=${encodeURIComponent(customerType)}`} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-royal hover:underline">
+        Send {customerType === "Employer" ? "an employer" : "an employee"} enquiry <ArrowRight className="h-4 w-4" aria-hidden="true" />
+      </a>
+    </article>
+  );
+}
+
 function CompanyLogoMarquee() {
   const [paused, setPaused] = useState(false);
 
@@ -208,9 +300,9 @@ function CompanyLogoMarquee() {
       <div className="mx-auto max-w-6xl">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-royal">Our network</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-royal">Private PF trust enquiries</p>
             <h2 id="brand-marquee-title" className="mt-1 font-display text-xl font-semibold text-navy">
-              Selected clients and partners
+              Employer names people ask us about
             </h2>
           </div>
           <button
@@ -224,13 +316,16 @@ function CompanyLogoMarquee() {
           </button>
         </div>
 
-        <div className="brand-marquee__viewport mt-4" role="region" aria-label="Client and partner logos" tabIndex={0}>
+        <div className="brand-marquee__viewport mt-4" role="region" aria-label="Employer names relevant to private PF trust enquiries" tabIndex={0}>
           <div className="brand-marquee__track">
             <CompanyLogoSet />
             <CompanyLogoSet duplicate />
           </div>
         </div>
-        <p className="mt-2 text-xs text-muted">Company names and logos are trademarks of their respective owners.</p>
+        <p className="mt-2 text-xs text-muted">
+          Names are shown only to help identify the type of private-trust query. Employee EPF Care is not affiliated with or endorsed by these employers or trusts.
+          Other organisations people may ask about include IndusInd Bank, Raymond and TeamLease.
+        </p>
       </div>
     </section>
   );
@@ -238,7 +333,7 @@ function CompanyLogoMarquee() {
 
 function CompanyLogoSet({ duplicate = false }: { duplicate?: boolean }) {
   return (
-    <ul className="brand-marquee__set" aria-label={duplicate ? undefined : "Selected clients and partners"} aria-hidden={duplicate || undefined}>
+    <ul className="brand-marquee__set" aria-label={duplicate ? undefined : "Private PF trust employer names"} aria-hidden={duplicate || undefined}>
       {partnerLogos.map((partner) => (
         <li key={partner.name} className="flex h-16 min-w-40 items-center justify-center gap-3 px-2">
           <img
@@ -271,7 +366,7 @@ function HeroPanel() {
       <div className="border-t border-line px-5 py-4 sm:px-6 sm:py-5">
         <p className="text-sm font-semibold text-navy">Independent consultancy</p>
         <p className="mt-1 text-sm leading-6 text-muted">
-          Guidance for PF, ESI, payroll, and employer compliance. Not a government seal, and not a guaranteed claim.
+          Guidance for PF, ESI, payroll and employer compliance. Not a government seal and not a guaranteed claim.
         </p>
       </div>
     </aside>
@@ -280,11 +375,42 @@ function HeroPanel() {
 
 function AboutPanel() {
   return (
-    <div className="flex min-h-64 items-end rounded-2xl bg-navy p-6 text-on-navy lg:col-span-4">
+    <aside aria-labelledby="about-card-title" className="flex min-h-80 flex-col justify-between rounded-2xl border border-line bg-paper p-6 shadow-card lg:col-span-4 sm:p-8">
       <div>
-        <p className="font-display text-4xl font-semibold">EPF</p>
-        <p className="mt-2 max-w-xs text-sm text-on-navy/80">A clear explanation before you use an official portal.</p>
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wide text-royal">Independent consultancy</p>
+            <h3 id="about-card-title" className="mt-2 max-w-xs font-display text-2xl font-semibold leading-tight text-navy">
+              Support for work and compliance questions.
+            </h3>
+          </div>
+          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-navy text-on-navy">
+            <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+          </span>
+        </div>
+
+        <div className="mt-6 rounded-xl border border-line bg-card p-4">
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">Areas of support</p>
+          <ul className="mt-3 space-y-3">
+            {["EPFO & employee PF", "ESI & employer compliance", "Payroll & HR support"].map((item) => (
+              <li key={item} className="flex items-center gap-3 text-sm font-semibold text-ink">
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-paper text-royal">
+                  <Check className="h-4 w-4" aria-hidden="true" />
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-    </div>
+
+      <div className="mt-6 flex items-center gap-3 rounded-xl bg-navy p-4 text-on-navy">
+        <MapPin className="h-5 w-5 shrink-0 text-mark" aria-hidden="true" />
+        <div>
+          <p className="text-sm font-semibold">Hyderabad-focused</p>
+          <p className="text-sm text-on-navy/80">Support available across India</p>
+        </div>
+      </div>
+    </aside>
   );
 }

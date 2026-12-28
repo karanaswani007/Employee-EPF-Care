@@ -10,7 +10,7 @@ export const Route = createFileRoute("/_public/who-we-serve")({
   head: ({ match }) =>
     pageHead({
       title: "Who We Serve | Employees, Employers, HR and Corporates",
-      description: "How Employee EPF Care works with individual employees, employers, HR departments, and corporate organisations.",
+      description: "How Employee EPF Care works with individual employees, employers, HR departments and corporate organisations.",
       path: "/who-we-serve",
       publicUrl: match.context.nav.settings.publicUrl,
     }),
@@ -23,7 +23,7 @@ function WhoPage() {
     <>
       <PageHero
         kicker="Who we serve"
-        title="Employees, employers, HR teams, and organisations"
+        title="Employees, employers, HR teams and organisations"
         lede="The question changes with the person asking it. The independence does not."
       />
       <div className="mx-auto max-w-6xl space-y-6 px-4 py-12">

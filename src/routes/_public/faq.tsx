@@ -9,7 +9,7 @@ export const Route = createFileRoute("/_public/faq")({
     if (!loaderData) return {};
     return pageHead({
       title: "Frequently Asked Questions | EPF and ESI Consultancy",
-      description: "Answers about this independent PF, ESI, and payroll consultancy, including what we do not guarantee.",
+      description: "Answers about this independent PF, ESI and payroll consultancy, including what we do not guarantee.",
       path: "/faq",
       publicUrl: match.context.nav.settings.publicUrl,
       jsonLd: loaderData.length ? faqLd(loaderData) : undefined,

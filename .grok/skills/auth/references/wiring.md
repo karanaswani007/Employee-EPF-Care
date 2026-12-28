@@ -67,5 +67,5 @@ function Login() {
 the `design-ui` skill.
 
 That's it — call `signIn(providerId)` from your sign-in buttons. The popup,
-bearer-token hand-off, and request attachment are all inside `src/lib/auth` +
+bearer-token hand-off and request attachment are all inside `src/lib/auth` +
 the Vite plugin; leave them alone.

@@ -12,7 +12,7 @@ Auto-forward games where the player dodges obstacles and collects pickups at eve
 4. **Collision → death** (one hit or a few lives), with **distance/coins as score**.
 5. **Instant restart** and a persisted high score.
 
-One lane setup + jump/slide + one obstacle type + coins + a speed ramp + hi-score is a complete, replayable game. Add power-ups, multiple biomes, and characters later. **The tuning of the speed/difficulty curve is the game.**
+One lane setup + jump/slide + one obstacle type + coins + a speed ramp + hi-score is a complete, replayable game. Add power-ups, multiple biomes and characters later. **The tuning of the speed/difficulty curve is the game.**
 
 ---
 
@@ -30,7 +30,7 @@ One lane setup + jump/slide + one obstacle type + coins + a speed ramp + hi-scor
 
 - **Jump:** use platformer forgiveness where relevant — **jump buffering** (register a press slightly before landing) and a short **coyote window** make it feel fair. Variable jump height optional. Clamp fall speed.
 - **Slide/duck:** a timed crouch that shrinks the hitbox; must end even if the key is held-then-released oddly (timer-driven, not just key-held).
-- **Lane switch (3D runners):** discrete lanes; **tween** the player smoothly between lane X positions rather than teleporting, and lock input during the transition or allow queueing. Support swipe (mobile) + arrows/A-D (desktop).
+- **Lane switch (3D runners):** discrete lanes; **tween** the player smoothly between lane X positions rather than teleporting and lock input during the transition or allow queueing. Support swipe (mobile) + arrows/A-D (desktop).
 - **One-button variants (Flappy/Canabalt):** tap = flap/jump; keep the single input crisp and buffered.
 - **Coyote/buffer + snappy, immediate response** — runners punish input lag hard because timing is everything.
 - **Fairness rule:** never spawn an **impossible/unavoidable** obstacle combination for the current speed. Constrain the spawner so the player always has a reachable gap/lane (see §5).
@@ -58,13 +58,13 @@ One lane setup + jump/slide + one obstacle type + coins + a speed ramp + hi-scor
 - **Objects never despawn** → recycle everything behind the camera; otherwise memory/entity count grows until it crashes.
 - **Movement/scroll not delta-scaled** → speed differs per frame rate.
 - **Slide/jump state gets stuck** → drive crouch/jump with timers and reset on death/restart.
-- **No fair restart** → reset speed, pools, score, and player state fully on restart (leftover pooled objects reappearing is a classic bug).
+- **No fair restart** → reset speed, pools, score and player state fully on restart (leftover pooled objects reappearing is a classic bug).
 
 ---
 
 ## Defaults to apply
 
-1. **Fixed player + scrolling/recycled world built from pooled prefab segments** is the canonical, bug-resistant structure. Pool obstacles, coins, and segments; recycle behind the camera.
+1. **Fixed player + scrolling/recycled world built from pooled prefab segments** is the canonical, bug-resistant structure. Pool obstacles, coins and segments; recycle behind the camera.
 2. **Difficulty = increasing speed tied to distance, with a hard speed cap.** Scale obstacle spawn distance to the current speed so there's always time to react.
 3. **Never spawn unavoidable obstacles** — the spawner must guarantee a reachable gap/lane for the current speed.
 4. **Snappy input with jump buffering + coyote time**; tween lane switches smoothly; support swipe + keyboard.

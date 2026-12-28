@@ -13,7 +13,7 @@ A great-feeling platformer demo needs:
 4. **A few hazards + a goal** (spikes/pit → respawn at last checkpoint; flag/door to win).
 5. **A camera that follows with a deadzone** and doesn't jitter.
 
-That's a complete micro-game. Skip enemies with AI, wall-jump/dash, and moving-platform edge cases until the core jump + collision feel perfect. **Jump feel is the whole genre — spend your polish budget there.**
+That's a complete micro-game. Skip enemies with AI, wall-jump/dash and moving-platform edge cases until the core jump + collision feel perfect. **Jump feel is the whole genre — spend your polish budget there.**
 
 ---
 
@@ -21,10 +21,10 @@ That's a complete micro-game. Skip enemies with AI, wall-jump/dash, and moving-p
 
 These are the difference between "floaty/frustrating" and "tight." Popularized by Celeste and GMTK's "Platformer Toolkit."
 
-- **Coyote time (~80–120 ms):** allow a jump for a few frames *after* the player walks off a ledge. Store `coyoteTimer`; reset to `COYOTE_TIME` while grounded, decrement each frame, and allow a jump if `coyoteTimer > 0`. Prevents "I pressed jump but it didn't register at the edge."
+- **Coyote time (~80–120 ms):** allow a jump for a few frames *after* the player walks off a ledge. Store `coyoteTimer`; reset to `COYOTE_TIME` while grounded, decrement each frame and allow a jump if `coyoteTimer > 0`. Prevents "I pressed jump but it didn't register at the edge."
 - **Jump buffering (~100–150 ms):** if the player presses jump slightly *before* landing, remember it and jump the instant they touch ground. Store `jumpBufferTimer` on keypress; on landing, if `jumpBufferTimer > 0`, jump immediately.
 - **Variable jump height:** short tap = short hop, hold = full jump. On jump, set upward velocity to max. On **key release while still rising** (`velocityY < 0`), cut the velocity (e.g. `velocityY *= 0.5`). Do NOT set velocity to 0 or it looks abrupt.
-- **Asymmetric gravity:** apply **higher gravity while falling** than while rising (e.g. fall gravity ×1.5–2.5), and often a lower gravity near the jump apex ("apex hang") plus a small horizontal speed boost at apex. This is the single biggest "feel" upgrade — a pure parabola feels floaty.
+- **Asymmetric gravity:** apply **higher gravity while falling** than while rising (e.g. fall gravity ×1.5–2.5) and often a lower gravity near the jump apex ("apex hang") plus a small horizontal speed boost at apex. This is the single biggest "feel" upgrade — a pure parabola feels floaty.
 - **Clamp fall speed** (terminal velocity) so long falls stay controllable and collision stays stable.
 - **Instant-ish horizontal control:** high ground acceleration + high friction so direction changes feel snappy; reduced acceleration + a little air drag in the air. Avoid slippery ice-feel unless intended.
 
@@ -35,7 +35,7 @@ Combine coyote + buffer + variable height + asymmetric gravity and even a placeh
 ## 3. Collision — tilemap / AABB (the #1 bug source)
 
 - **Separate the axes: resolve X, then Y (or Y then X) independently.** Move on X, resolve X collisions; then move on Y, resolve Y collisions. Resolving both at once with a single overlap vector causes corner snags and wall-sticking.
-- **Use AABB (axis-aligned bounding box) vs the tile grid.** For each move, compute which tiles the player's box overlaps (world→tile via `floor(pos / tileSize)`), and push the player out of solid tiles along the axis being resolved. This is O(overlapped tiles), not O(all tiles).
+- **Use AABB (axis-aligned bounding box) vs the tile grid.** For each move, compute which tiles the player's box overlaps (world→tile via `floor(pos / tileSize)`) and push the player out of solid tiles along the axis being resolved. This is O(overlapped tiles), not O(all tiles).
 - **Grounded detection:** you are grounded when a downward Y-resolution stopped you this frame (or a 1px probe below finds a solid tile). Set `velocityY = 0` on landing and on hitting a ceiling.
 - **Prevent tunneling at high speed:** if the player can move more than ~half a tile per frame, do **swept collision** or sub-step the movement (loop in small increments) so you never skip over a thin floor. Fixed timestep helps.
 - **Don't get stuck in seams between tiles:** when scanning multiple solid tiles, resolve using the collision on the axis of motion and skip internal edges (a tile that is adjacent to another solid tile shouldn't push you sideways). Merging colliders for runs of tiles, or ignoring faces between two solids, fixes the classic "snag on a flat floor" bug.
@@ -69,7 +69,7 @@ Combine coyote + buffer + variable height + asymmetric gravity and even a placeh
 - **Sticking to walls / snagging on flat floors** → resolving both axes at once, or not ignoring seams between adjacent solid tiles. Resolve axes separately.
 - **Falling through floor at high speed** → tunneling; sub-step or swept collision + fixed timestep + clamp fall speed.
 - **Can't drop through / falls through one-ways when jumping up** → one-way check must gate on downward velocity + coming-from-above.
-- **Double/infinite jump** → grounded flag not reset correctly; only allow jump when grounded OR coyote timer > 0, and consume the buffer.
+- **Double/infinite jump** → grounded flag not reset correctly; only allow jump when grounded OR coyote timer > 0 and consume the buffer.
 - **Camera jitter** → no deadzone / not pixel-rounded / following unsmoothed physics position.
 - **Movement frame-rate dependent** → scale by delta (Phaser gives you `delta`; Arcade integrates for you, but custom code must use it).
 - **Getting stuck when spawning inside a tile** → validate spawn/respawn points are in empty space.
@@ -78,7 +78,7 @@ Combine coyote + buffer + variable height + asymmetric gravity and even a placeh
 
 ## Defaults to apply
 
-1. **Always implement the "forgiveness trio": coyote time (~0.1s), jump buffering (~0.12s), and variable jump height (cut velocity on early release).** These are cheap and are the difference between a good and bad platformer. Bake them into any generated platformer by default.
+1. **Always implement the "forgiveness trio": coyote time (~0.1s), jump buffering (~0.12s) and variable jump height (cut velocity on early release).** These are cheap and are the difference between a good and bad platformer. Bake them into any generated platformer by default.
 2. **Use asymmetric gravity (heavier when falling) + terminal velocity + apex hang.** Never ship a symmetric-parabola jump.
 3. **Resolve collision one axis at a time (X then Y) against an AABB/tile grid; sub-step fast movement to prevent tunneling.** Prefer Phaser Arcade's collider over hand-rolled math when possible.
 4. **One-way platforms: collide only when falling and coming from above; Down = drop through.**

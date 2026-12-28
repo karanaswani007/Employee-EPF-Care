@@ -1,6 +1,6 @@
 # Surfaces
 
-Border radius, optical alignment, shadows, and image outlines.
+Border radius, optical alignment, shadows and image outlines.
 
 ## Concentric Border Radius
 
@@ -116,13 +116,13 @@ Some icons have uneven visual weight. The best fix is adjusting the SVG directly
 
 ## Shadows Instead of Borders
 
-For **buttons, cards, and containers** that use a border for depth or elevation, prefer replacing it with a subtle `box-shadow`. Shadows adapt to any background since they use transparency; solid borders don't. This also helps when using images or multiple colors as backgrounds — solid border colors don't work well on backgrounds other than the ones they were designed for.
+For **buttons, cards and containers** that use a border for depth or elevation, prefer replacing it with a subtle `box-shadow`. Shadows adapt to any background since they use transparency; solid borders don't. This also helps when using images or multiple colors as backgrounds — solid border colors don't work well on backgrounds other than the ones they were designed for.
 
 **Do not apply this to dividers** (`border-b`, `border-t`, side borders) or any border whose purpose is layout separation rather than element depth. Those should stay as borders.
 
 ### Shadow as Border (Light Mode)
 
-The shadow is comprised of three layers. The first acts as a 1px border ring, the second adds subtle lift, and the third provides ambient depth:
+The shadow is comprised of three layers. The first acts as a 1px border ring, the second adds subtle lift and the third provides ambient depth:
 
 ```css
 :root {
@@ -207,7 +207,7 @@ img {
 />
 ```
 
-**Why outline instead of border?** `outline` doesn't affect layout (no added width/height), and `outline-offset: -1px` keeps it inset so images stay their intended size.
+**Why outline instead of border?** `outline` doesn't affect layout (no added width/height) and `outline-offset: -1px` keeps it inset so images stay their intended size.
 
 ## Minimum Hit Area
 

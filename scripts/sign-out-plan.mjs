@@ -12,7 +12,7 @@
  *   IS being signed out, so the server call is best effort and a wedged request
  *   must never strand the button. This is where the hang actually happens.
  * - **Deployed** — the session rides an HttpOnly `__Host-` cookie that JS
- *   cannot delete. ONLY a completed sign-out response clears it, and
+ *   cannot delete. ONLY a completed sign-out response clears it and
  *   `server.ts` enables `session.cookieCache` (maxAge 300), so `/get-session`
  *   would keep answering from the cached cookie for minutes afterwards.
  *   Redirecting on a timeout would show the visitor "signed out" while their
@@ -46,7 +46,7 @@ export function signOutTimeoutMs(livePreview) {
 
 /**
  * Run `start()` but give up after `timeoutMs`, reporting which happened. Never
- * rejects — callers decide what a failure means, and a `try/catch` around an
+ * rejects — callers decide what a failure means and a `try/catch` around an
  * `await` does nothing for a promise that never settles.
  * @param {() => unknown} start
  * @param {number} timeoutMs
@@ -139,7 +139,7 @@ export async function runSignOut({
  * runs when there is no prior session at all, so treating a failure as fatal
  * would block first-time sign-in on a transport hiccup, for a visitor with no
  * session to protect. The subsequent OAuth flow issues a fresh session either
- * way. Only the wait is bounded, and by the same per-environment rule as
+ * way. Only the wait is bounded and by the same per-environment rule as
  * `runSignOut`: a deployed session dies server-side, so it gets the full
  * window rather than the preview's aggressive one.
  * @param {PreSignInSteps} steps

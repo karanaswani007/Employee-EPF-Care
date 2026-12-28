@@ -20,7 +20,10 @@ export const Route = createFileRoute("/_public/")({
       description: settings.seoDescription,
       url: home,
       image: `${home.replace(/\/$/, "")}/favicon.png`,
-      areaServed: { "@type": "Country", name: "India" },
+      areaServed: [
+        { "@type": "City", name: "Hyderabad" },
+        { "@type": "Country", name: "India" },
+      ],
       founder: { "@type": "Person", name: settings.founderName },
       knowsAbout: ["Employees' Provident Fund", "ESI", "Payroll", "Employer compliance"],
     };

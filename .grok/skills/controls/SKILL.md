@@ -2,7 +2,7 @@
 name: controls
 description: >
   Player-facing input signs for browser games: WASD, vehicles, flight, FPS
-  mouse-look, and the #1 failure mode (inverted A/D). Mandatory control
+  mouse-look and the #1 failure mode (inverted A/D). Mandatory control
   self-tests and a tiny test interface so you can verify A turns left before
   shipping. Load for ANY game with movement, steering, flying, driving, tanks,
   boats, mechs, drones, planes, karts, third-person follow cams — not only
@@ -236,7 +236,7 @@ your probe? Add it (§5b), or dispatch the key event yourself — the browser-QA
 reference's **Keys** note has the mechanism and the form.
 
 The hold sits **inside** one `eval`: spread across commands it lasts however
-long they take, and the ±π wrap in `Math.atan2(Math.sin(d), Math.cos(d))`
+long they take and the ±π wrap in `Math.atan2(Math.sin(d), Math.cos(d))`
 reads a craft that turned more than π as one turning the other way. The IIFE is
 what keeps the step re-runnable — a bare `const d = …` fails the second time
 with "already declared" — and `async` is what lets the hold run in page time.
@@ -247,7 +247,7 @@ for planes assert **roll**: A ⇒ bank left.
 **`A turns RIGHT`** is the sign error: flip **one** sign and re-run.
 **`A barely turned`** is not — the craft moved the right way, just less than
 0.05 rad in 300 ms, which a boat or a heavy rover will do; raise the hold, or
-check the sim is running, and flip nothing. Any other non-zero exit — no probe,
+check the sim is running and flip nothing. Any other non-zero exit — no probe,
 a wedged daemon — means the check never ran: read the message first. Read the
 browser-QA reference `AGENTS.md` links before your first flow — verbs, argument
 shapes and the fallback are there.
@@ -256,7 +256,7 @@ shapes and the fallback are there.
 
 - Do **not** only test “D increases some internal variable.”
 - Do **not** use FPS “D → +X when facing −Z” as the vehicle pass condition.
-- Do **not** flip mesh bank, camera, and steer all at once when fixing — change
+- Do **not** flip mesh bank, camera and steer all at once when fixing — change
   **one** sign, retest.
 
 ---

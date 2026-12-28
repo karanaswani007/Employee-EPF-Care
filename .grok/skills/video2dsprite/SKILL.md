@@ -54,7 +54,7 @@ This skill is an **optional denser-motion path**. It does **not** replace `$gene
 | Attack/cast body sheets, prop packs, engine atlases | Experimenting with video-sourced run/walk/idle motion |
 | Production default for most game sprites | User explicitly asks for video → frames → sprites |
 
-Video softens pixels, drifts identity, and leaves chroma fringes. Always QC; for production heroes, prefer `$generate2dsprite` unless the user wants the video look.
+Video softens pixels, drifts identity and leaves chroma fringes. Always QC; for production heroes, prefer `$generate2dsprite` unless the user wants the video look.
 
 ## Parameters
 
@@ -80,7 +80,7 @@ Infer from the user request:
 5. **Do not invent art with PIL/Canvas.** Base art comes from `imagine_text_to_image` or a user/local still. Scripts only postprocess.
 6. **Do not put experimental outputs into the game** unless the user asks to integrate.
 7. **Prefer one locomotion cycle for game use.** Dense sample across a full 6s multi-cycle clip is fine for previews; for engine sheets, optionally re-sample a single cycle (12–16 frames) after visual QC.
-8. **Report absolute paths** of video, cleaned frames, strips, and preview GIFs when done.
+8. **Report absolute paths** of video, cleaned frames, strips and preview GIFs when done.
 
 ## Workflow
 

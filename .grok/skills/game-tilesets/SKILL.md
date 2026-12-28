@@ -2,7 +2,7 @@
 name: game-tilesets
 description: >
   Deep guide for game TILE assets: seamless tileable textures, terrain
-  transition tilesets, autotiles, and ground/platform tiles. Use whenever
+  transition tilesets, autotiles and ground/platform tiles. Use whenever
   generating tileable textures, tilesets, terrain transitions, or seamless
   patterns. Complements game-asset-core.
 metadata:

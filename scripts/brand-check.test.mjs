@@ -217,7 +217,7 @@ test("no marker means nothing is in flight", () => {
   assert.equal(ogPendingActive(makeWorkspace()), false);
 });
 
-test("parseBrandCheckArgs takes --game, --placeholder-ok and --root, and rejects the rest", () => {
+test("parseBrandCheckArgs takes --game, --placeholder-ok and --root and rejects the rest", () => {
   assert.deepEqual(parseBrandCheckArgs([]), { game: false, placeholderOk: false, root: null });
   assert.deepEqual(parseBrandCheckArgs(["--game", "--root", "/tmp/w"]), {
     game: true,

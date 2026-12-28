@@ -95,6 +95,19 @@
   }
 }
 
+/* Keep the app palette above the unlayered installer CSS on route responses. */
+html body {
+  background: var(--color-card);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+html body h1 {
+  color: var(--color-navy);
+}
+
 @utility skip-link {
   position: absolute;
   left: 1rem;

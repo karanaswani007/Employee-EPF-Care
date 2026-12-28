@@ -2,10 +2,10 @@
 
 You never trigger the deploy yourself, **but the app you build is eventually
 deployed to Vercel** by the platform — so your output must build cleanly under
-Vercel's process. `npm run build` must succeed and emit valid output, and code
+Vercel's process. `npm run build` must succeed and emit valid output and code
 that works under `npm run dev` but breaks a production / SSR build is a bug.
 Watch for dev-only deps, server-only Node APIs run at import time, runtime
-filesystem writes, and hard-coded ports / hosts / secrets.
+filesystem writes and hard-coded ports / hosts / secrets.
 
 Vercel installs with `npm install --omit=dev` (`vercel.json`), so anything the
 production build imports — Vite plugins, PostCSS/Tailwind plugins, type-only
@@ -20,7 +20,7 @@ The most common blank-deploy failure is
 `Failed to load module script … MIME type "text/html"`: the built `index.html`
 requests JS assets that 404 in prod, so the server returns the HTML fallback
 (wrong MIME) and the page is blank. Fix the asset base path / build output so
-`/assets/*` resolve, and ensure the SPA/SSR fallback doesn't shadow real asset
+`/assets/*` resolve and ensure the SPA/SSR fallback doesn't shadow real asset
 requests — then re-verify the served build renders.
 
 If you edited source after kicking off the build, re-run `npm run build` first,
@@ -30,7 +30,7 @@ smoke the previous build's output.
 ## What `vite.config.ts` already does
 
 The workspace ships a ready `vite.config.ts` and `tsconfig.json` — don't
-recreate them, and don't import a vendored `vite-tanstack-config` preset. The
+recreate them and don't import a vendored `vite-tanstack-config` preset. The
 config:
 
 - binds the dev port `0.0.0.0:8080`;
@@ -44,4 +44,4 @@ config:
 
 If you edit it, preserve both port contracts, the build/preview-gated nitro
 plugin **including its `serverDir: "./server"` option** (without it the deployed
-app loses the Home Screen install page), and `grokPwaPlugin()`.
+app loses the Home Screen install page) and `grokPwaPlugin()`.

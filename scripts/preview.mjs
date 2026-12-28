@@ -45,7 +45,7 @@ export function parsePreviewArgs(argv) {
 
 export function parsePid(text) {
   const pid = Number.parseInt(String(text ?? "").trim(), 10);
-  // pid 1 is the sandbox init — never the preview, and dangerous to signal.
+  // pid 1 is the sandbox init — never the preview and dangerous to signal.
   return Number.isInteger(pid) && pid > 1 ? pid : null;
 }
 
@@ -80,12 +80,12 @@ export function looksLikePreviewProcess(cmdline) {
     .split("\0")
     .filter(Boolean)
     .join(" ");
-  // The sandbox service runs scripts/preview-thumbnail.mjs in this box, and
+  // The sandbox service runs scripts/preview-thumbnail.mjs in this box and
   // this script can be running concurrently: neither is ever a target.
   if (/\bpreview[\w-]*\.mjs\b/.test(argv)) return false;
   // The `npm run preview` wrapper (`npm-cli.js run preview`) and its vite child.
   // `preview` must be the whole script name: `run preview:stop`/`preview:restart`
-  // are this tooling's own wrappers, and `vite build --outDir preview-dist` is
+  // are this tooling's own wrappers and `vite build --outDir preview-dist` is
   // not a server.
   return /\brun\s+preview(?:\s|$)/.test(argv) || /\bvite\b\s+preview\b/.test(argv);
 }

@@ -1,11 +1,12 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { Phone } from "lucide-react";
 import { Breadcrumb, PageHero } from "@/components/site/chrome";
 import { EnquiryForm } from "@/components/site/enquiry-form";
 import { ServiceIcon } from "@/components/site/icon";
 import { RichText } from "@/components/site/rich";
 import { btn } from "@/lib/site/ui";
 import { getService } from "@/lib/site/public-api";
-import { whatsappHref } from "@/lib/site/format";
+import { telHref, whatsappHref } from "@/lib/site/format";
 import { absoluteUrl, breadcrumbLd, faqLd, markMissing, pageHead } from "@/lib/site/seo";
 
 export const Route = createFileRoute("/_public/services/$slug")({
@@ -39,7 +40,12 @@ export const Route = createFileRoute("/_public/services/$slug")({
           name: loaderData.title,
           description: loaderData.summary,
           url,
-          areaServed: { "@type": "Country", name: "India" },
+          areaServed: loaderData.slug.includes("hyderabad")
+            ? [
+                { "@type": "City", name: "Hyderabad" },
+                { "@type": "Country", name: "India" },
+              ]
+            : { "@type": "Country", name: "India" },
           provider: {
             "@type": "ProfessionalService",
             name: settings.brandName,
@@ -57,6 +63,7 @@ function ServicePage() {
   const service = Route.useLoaderData();
   const { nav } = Route.useRouteContext();
   const wa = whatsappHref(nav.settings.whatsapp, nav.settings.whatsappMessage);
+  const phone = telHref(nav.settings.phone);
   return (
     <>
       <div className="mx-auto max-w-6xl px-4 pt-8">
@@ -114,6 +121,7 @@ function ServicePage() {
             />
           </div>
           {wa ? <a className={`${btn("secondary")} mt-4 w-full`} href={wa}>WhatsApp</a> : null}
+          {phone ? <a className={`${btn("secondary")} mt-2 w-full`} href={phone}><Phone className="h-4 w-4" aria-hidden="true" /> Call now</a> : null}
           {"related" in service && Array.isArray(service.related) ? (
             <div className="mt-6">
               <h3 className="text-sm font-semibold">Related services</h3>

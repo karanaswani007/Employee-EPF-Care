@@ -1,6 +1,6 @@
 # Save & Persistence for Browser Games (localStorage vs IndexedDB, versioned saves, serialization, autosave)
 
-Consolidated from MDN storage docs and the `idb` library (see Sources). Focus: what an AI builder needs so saves **survive updates, don't corrupt, and don't block the frame** — the usual bugs are lost progress on a schema change, quota errors, and jank from synchronous writes.
+Consolidated from MDN storage docs and the `idb` library (see Sources). Focus: what an AI builder needs so saves **survive updates, don't corrupt and don't block the frame** — the usual bugs are lost progress on a schema change, quota errors and jank from synchronous writes.
 
 ---
 
@@ -25,7 +25,7 @@ Consolidated from MDN storage docs and the `idb` library (see Sources). Focus: w
 
 Your save schema *will* change between game versions. If you `JSON.parse` an old save into new code with no version handling, you get crashes or silent corruption and angry players who lost progress.
 
-**Rule: every save carries a `version` number, and you write migration steps between versions.**
+**Rule: every save carries a `version` number and you write migration steps between versions.**
 ```js
 const SAVE_VERSION = 3;
 function migrate(save) {
@@ -69,8 +69,8 @@ function loadSave(raw) {
 
 ## 5. Quota, availability & privacy gotchas
 - **Storage can throw or be disabled:** private/incognito mode, quota exceeded (`QuotaExceededError`), or blocked third-party storage. **Feature-detect and wrap in try/catch**; degrade gracefully (in-memory only) rather than crashing.
-- **Eviction:** browsers can clear storage under pressure ("best-effort" default). For important saves, request **`navigator.storage.persist()`** to reduce eviction risk, and check `navigator.storage.estimate()` for usage/quota.
-- Storage is **per-origin**; a domain change loses saves. iOS Safari has historically been aggressive about clearing storage from rarely-visited sites — don't treat browser storage as permanent; offer export/import (download/upload a save file) for anything precious, and cloud save for accounts.
+- **Eviction:** browsers can clear storage under pressure ("best-effort" default). For important saves, request **`navigator.storage.persist()`** to reduce eviction risk and check `navigator.storage.estimate()` for usage/quota.
+- Storage is **per-origin**; a domain change loses saves. iOS Safari has historically been aggressive about clearing storage from rarely-visited sites — don't treat browser storage as permanent; offer export/import (download/upload a save file) for anything precious and cloud save for accounts.
 - **`localStorage` blocks the main thread** — keep values small; move big/async work to IndexedDB.
 
 ---
@@ -90,7 +90,7 @@ function loadSave(raw) {
 ---
 
 ## Defaults to apply
-- **Ship a tiny save module by default:** `save(state)` / `load()` with a **`version` field + sequential `migrate()`**, **try/catch → defaults**, and **merge-over-defaults**. This single pattern prevents the most damaging bug (progress lost on update).
+- **Ship a tiny save module by default:** `save(state)` / `load()` with a **`version` field + sequential `migrate()`**, **try/catch → defaults** and **merge-over-defaults**. This single pattern prevents the most damaging bug (progress lost on update).
 - **Storage routing rule baked in:** settings/scores/small save → `localStorage`; large/multi-slot/binary/frequent → **IndexedDB via `idb`**.
 - **Autosave defaults:** save on checkpoints + throttled timer + **`visibilitychange`/`pagehide`**, written atomically with a retained backup.
 - **Persist the seed, not the world** for procgen; offer **export/import** for precious saves and request `storage.persist()`. Never trust local scores for leaderboards.

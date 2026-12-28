@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
  * Brand-asset gate shared by browser-smoke.mjs (and unit-testable without a
- * browser): a canvas app is almost always a game / visually rich app, and
+ * browser): a canvas app is almost always a game / visually rich app and
  * those must ship a custom share card — the default og.grok.me placeholder is
  * not acceptable for them (see .grok/skills/og/SKILL.md).
  *
  * Games must also set type=x:game in src/lib/og/site.json so the platform
- * injector emits og:type for X game-card unfurls, and public/x-banner.jpg for
+ * injector emits og:type for X game-card unfurls and public/x-banner.jpg for
  * the 50:11 X feed card. A card file is enough for bake to emit /og.jpg, but
  * brand-check still requires site.json `"card": "custom"` so the agent-facing
  * contract stays explicit.
@@ -58,7 +58,7 @@ export function ogPendingActive(workspaceRoot, now = Date.now()) {
 
 /**
  * What the parent's gates see. The brand pass may still be generating when a
- * gate runs, and "missing" would send the agent to redo the task's work.
+ * gate runs and "missing" would send the agent to redo the task's work.
  *
  * In flight is silence, not a note: callers report this array as warnings, so
  * anything left in it — however it is worded — reaches the agent as one.
@@ -129,7 +129,7 @@ function brandWarningsOnDisk({
     warnings.push(
       "BRAND NOTE: no custom public/og.jpg — the platform will serve the og.grok.me placeholder. "
         + "Custom cards are the default for games of every kind (DOM board/word games included), "
-        + "whimsical apps, creative tools, and brand-forward pages — only plain utilities "
+        + "whimsical apps, creative tools and brand-forward pages — only plain utilities "
         + "(converters, CRUD trackers, admin dashboards) keep the placeholder. If this app "
         + `is not a plain utility, finish the brand-asset pass per ${skillPath}.`,
     );

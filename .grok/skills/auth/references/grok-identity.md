@@ -16,7 +16,7 @@ audience `preview`); the popup mechanism remains the fallback there.
 
 ## Never render sign-in or re-auth UI to a gate viewer
 
-A gate-authenticated viewer is **already signed in**, and the gate refreshes
+A gate-authenticated viewer is **already signed in** and the gate refreshes
 connector tokens on every proxied request — **the platform has no re-auth
 concept**. Never render "Re-auth with Grok", "Sign in again", "Refresh
 session", or a standing "Continue with Grok" button: sign-in UI may appear

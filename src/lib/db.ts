@@ -39,7 +39,7 @@ export interface Sql {
 
 /**
  * Init state lives on globalThis as promises: dev HMR creates new instances of
- * this module, and two instances racing module-level state would open a second
+ * this module and two instances racing module-level state would open a second
  * pool or run two concurrent PGLite migration passes (whose duplicate
  * `_migrations` insert rejects — and would get memoized, poisoning every later
  * `getSql()`). A failed init clears its slot so the next call retries.
@@ -52,7 +52,7 @@ const globalRef = globalThis as typeof globalThis & {
 
 /**
  * Result-type parity: Postgres sends every value as text plus a type OID — the
- * JS value is the DRIVER's parsing choice, and pg and PGLite disagree (pg:
+ * JS value is the DRIVER's parsing choice and pg and PGLite disagree (pg:
  * int8 -> string, date -> local-midnight Date; PGLite: int8 -> BigInt, which
  * JSON.stringify rejects, date -> UTC Date). Normalize both so preview and
  * production return identical, JSON-safe shapes:

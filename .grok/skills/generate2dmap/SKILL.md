@@ -3,7 +3,7 @@ name: generate2dmap
 description: >
   Generate production-oriented 2D game maps with `imagine_text_to_image`: RPG/top-down maps,
   side-scroller parallax stages, tilemaps, layered raster maps, prop packs,
-  collision zones, and walkable areas. Use when building browser games that
+  collision zones and walkable areas. Use when building browser games that
   need real map art (not pure code-drawn tiles), layered props, or map
   collision metadata. Triggers on "map", "level", "stage", "tilemap",
   "overworld", "dungeon", "side scroller background", "prop pack", "2D map".
@@ -38,9 +38,9 @@ product-level `map_mode`, then the lower-level axes (`visual_model`,
 - `baked_scene_mode` — explicitly flat, non-playable scenes only: title/menu screens, battle backdrops, visual-novel scenes, concept art.
 
 Use user-specified parameters when present; otherwise infer the lightest playable
-pipeline from the existing game, camera, collision needs, map scale, and editing
+pipeline from the existing game, camera, collision needs, map scale and editing
 needs. When mode and axes disagree, the mode's playable/editable contract wins.
-Genre routing, per-mode axis defaults, presets, and the escalation heuristic are in
+Genre routing, per-mode axis defaults, presets and the escalation heuristic are in
 `references/map-strategies.md` — read it whenever the choice is not obvious.
 
 **A playable map is never one baked image.** For any request implying a playable
@@ -55,18 +55,18 @@ projectile, or animation sprites here; those belong to `$generate2dsprite`. Maps
 carry scene hooks (spawn markers, patrol/encounter zones, arena entrances, gates,
 exits, camera triggers) as **metadata**, not as drawn art.
 
-## Art comes from image generation, and you write the prompts
+## Art comes from image generation and you write the prompts
 
 - `imagine_text_to_image` is the default art source for base maps, parallax plates,
-  references, prop sheets, and tileset art. Default `art_style` is `clean_hd`
+  references, prop sheets and tileset art. Default `art_style` is `clean_hd`
   (hand-painted HD, sharp readable shapes, low texture noise, no chunky pixels);
   use `pixel_inspired` or `retro_pixel` only when asked.
 - **Write every creative prompt yourself.** Scripts may assemble, slice,
-  chroma-key, crop, validate, compose previews, and emit JSON/engine files — never
+  chroma-key, crop, validate, compose previews and emit JSON/engine files — never
   write creative prompts or draw final art. Procedural/placeholder art only when
   the user explicitly asks for placeholders, fixtures, debug maps, or scaffolding.
   With a tile engine target, generate the tileset art first, then script only the
-  layers, collision, zones, and scene wiring.
+  layers, collision, zones and scene wiring.
 - Save each prompt beside its asset as `<asset>.prompt.txt` (or an explicit
   manifest field) whenever the run creates new visual assets.
 - **A reference handoff is a file path, not a sentence.** To build on an earlier
@@ -94,7 +94,7 @@ Dressed references (top-down) and stage references (side-view) plan placement in
 natural game-world objects or subtle blockout geometry, at most **9 distinct visible
 object candidates** (repeats count once, then recur in placement metadata), **no
 annotation graphics** (circles, arrows, outlines, labels, text, callouts, legends,
-measurement lines), and no non-visual metadata — spawns, triggers, patrol hints, camera
+measurement lines) and no non-visual metadata — spawns, triggers, patrol hints, camera
 bounds are written later as scene hooks.
 
 **Having generated one, do not stop there.** Continue through
@@ -108,13 +108,13 @@ the user explicitly asked for a concept image.
 - Layered raster maps → `references/layered-map-contract.md` (layer types, base and
   prop prompt patterns, prop metadata, render order, collision, QA checklist).
 - `side_scroll_mode` → `references/side-scroll-stages.md`: the `stage_canvas`
-  decision, the named scenery-only parallax layers, and the mandatory in-world
+  decision, the named scenery-only parallax layers and the mandatory in-world
   stage reference before any platform/object work.
 - Any prop or scene-object generation → classify each object first, then follow
   `references/prop-pack-contract.md`: only compact props may share a square prop
   pack; platforms, floors, bridges, gates, buildings and anything collision-aligned
   go one-by-one, as a platform strip, a custom wide pack, or tile/object layers.
-- Parameters, the step-by-step workflow, and the `extract_prop_pack.py` /
+- Parameters, the step-by-step workflow and the `extract_prop_pack.py` /
   `compose_layered_preview.py` commands → `references/pipeline.md`.
 - Deliverable lists per pipeline and the validation checklist →
   `references/deliverables.md`; run both before calling a map done.

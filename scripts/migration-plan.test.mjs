@@ -64,13 +64,15 @@ test("the enabled auth schema is copied into the globbed directory", () => {
     { name: "0003_founder_profile.sql", path: "0003_founder_profile.sql" },
     { name: "0004_admin_password_auth.sql", path: "0004_admin_password_auth.sql" },
     { name: "0005_staff_access_requests.sql", path: "0005_staff_access_requests.sql" },
+    { name: "0006_rebrand_epf_care.sql", path: "0006_rebrand_epf_care.sql" },
+    { name: "0007_hyderabad_service_catalog.sql", path: "0007_hyderabad_service_catalog.sql" },
   ]);
   assert.ok(readdirSync(join(migrationsDir, "auth")).includes("0001_auth.sql"));
 });
 
 test("this workspace's auth schema copy is byte-identical to its source", () => {
   // An edited copy diverges silently: basename keying skips it on a database
-  // that already ran the original, and applies it on a fresh PGLite preview.
+  // that already ran the original and applies it on a fresh PGLite preview.
   const pair = authSchemaCopy(projectRoot());
   if (pair === null) return; // sign-in off — nothing has been copied up
   assert.equal(

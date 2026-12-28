@@ -1,6 +1,6 @@
 # Procedural Generation (seeded RNG, noise, dungeons/mazes/terrain, wave function collapse)
 
-Consolidated from Red Blob Games, the simplex-noise library, and WFC primary sources (see Sources). Focus: what an AI builder needs to generate **varied but reproducible** worlds without the classic bugs — non-deterministic output, disconnected dungeons, blobby/banded terrain.
+Consolidated from Red Blob Games, the simplex-noise library and WFC primary sources (see Sources). Focus: what an AI builder needs to generate **varied but reproducible** worlds without the classic bugs — non-deterministic output, disconnected dungeons, blobby/banded terrain.
 
 ---
 
@@ -87,7 +87,7 @@ Common approaches, pick per game:
 
 ## 6. Wave Function Collapse (WFC) basics
 
-WFC is a constraint-solver that generates output where every local neighborhood matches examples/adjacency rules — great for tile maps, textures, and levels that must "fit together."
+WFC is a constraint-solver that generates output where every local neighborhood matches examples/adjacency rules — great for tile maps, textures and levels that must "fit together."
 
 Algorithm (overlapping or simple-tiled):
 1. Every cell starts in **superposition** (all tiles possible).
@@ -120,7 +120,7 @@ Rules & gotchas:
 ---
 
 ## Defaults to apply
-- **Every generated procgen game gets a visible/optional seed** driven by **mulberry32** (with xmur3 for string seeds), plus `randRange/randInt/pick/shuffle` helpers and **separate RNG streams** per system. Reproducibility is free QA, shareable content, and multiplayer-safe.
+- **Every generated procgen game gets a visible/optional seed** driven by **mulberry32** (with xmur3 for string seeds), plus `randRange/randInt/pick/shuffle` helpers and **separate RNG streams** per system. Reproducibility is free QA, shareable content and multiplayer-safe.
 - **Terrain/organic → seeded `simplex-noise` v4 (`createNoise2D(rng)`) with fBm octaves + redistribution + island mask + independent elevation/moisture** per Red Blob Games.
 - **Dungeons → rooms+corridors or cellular-automata caves, ALWAYS followed by a flood-fill connectivity guarantee** (regenerate on failure). Ship this validation step by default — it prevents the worst procgen bug.
 - **Offer WFC** for tile-based levels/textures (with contradiction restart), optionally seeded by noise for macro structure. Do heavy generation in a worker/on load, not per frame.

@@ -14,7 +14,7 @@ user-invocable: false
 
 **The database is opt-in** (AGENTS.md §0.5): use it only when the app needs data
 that outlives a browser session or is shared across devices. Otherwise ship no
-migrations, don't import `@/lib/db`, and keep state in `localStorage` / zustand.
+migrations, don't import `@/lib/db` and keep state in `localStorage` / zustand.
 
 This template ships a ready-made, **dual-mode** database integration:
 
@@ -26,7 +26,7 @@ This template ships a ready-made, **dual-mode** database integration:
 Packages are **preinstalled** — do not `npm install` them: `pg` (node-postgres,
 the regular Postgres driver) and `@electric-sql/pglite` (local DB fallback).
 
-For **user accounts, sign-in, and reading the current user**, see the separate
+For **user accounts, sign-in and reading the current user**, see the separate
 **`auth` skill** — this skill is just the database.
 
 ## Turning the database on
@@ -101,11 +101,11 @@ deployer always sets it to `"true"`), so deployed, both reject every visitor —
 and an auth-off app ships no sign-in route for them to recover with. A
 database-only app keeps its rows unowned: no `user_id` column, or one literal
 constant. Add the middleware as part of turning sign-in on (the `auth` skill's
-upgrade steps), and re-scope or drop those rows then.
+upgrade steps) and re-scope or drop those rows then.
 
 Unowned rows are world-readable and world-writable through your public server
 functions: never persist personal or sensitive data (names, emails, free text
-about a person) in this mode, and leave out destructive bulk mutations
+about a person) in this mode and leave out destructive bulk mutations
 (delete-all, overwrite-all) — if the app needs them, propose sign-in instead.
 
 ## Migrations
@@ -147,7 +147,7 @@ shapes: `bigint`/`count(*)` → `number`, `date` → `'YYYY-MM-DD'` string,
 - **`bigint` past 2^53 loses precision** as a number — cast `::text` if you
   ever need huge integers (row counts are fine).
 - **Preview DB is in-memory**: wiped on dev-server restart, single-connection
-  (no lock contention or concurrent-write conflicts), and loads **no
+  (no lock contention or concurrent-write conflicts) and loads **no
   extensions** — do not `create extension`; stick to core Postgres.
 - **Neon's pooled endpoint keeps no session state** — don't rely on `SET`,
   `LISTEN/NOTIFY`, or session advisory locks.

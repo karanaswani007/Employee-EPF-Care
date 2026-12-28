@@ -1,6 +1,6 @@
 # Unified Input for Browser Games (keyboard + mouse + touch + Gamepad, action mapping, deadzones, buffering)
 
-Consolidated from MDN (Gamepad API, Pointer Events, KeyboardEvent) and fighting/platformer input-design canon (see Sources). Focus: what an AI builder needs so games are **playable on every device with one code path**, controls are rebindable, and input feels responsive (buffering) rather than dropped.
+Consolidated from MDN (Gamepad API, Pointer Events, KeyboardEvent) and fighting/platformer input-design canon (see Sources). Focus: what an AI builder needs so games are **playable on every device with one code path**, controls are rebindable and input feels responsive (buffering) rather than dropped.
 
 ---
 
@@ -8,7 +8,7 @@ Consolidated from MDN (Gamepad API, Pointer Events, KeyboardEvent) and fighting/
 
 **Never scatter `if (keys.KeyW)` gameplay checks through your code.** Build two layers:
 1. **Raw device state** — updated from events (keyboard/pointer) and polling (gamepad).
-2. **Abstract actions** — a fixed set like `moveX`, `moveY`, `aimX`, `jump`, `attack`, `pause`. Gameplay reads only actions. Any device can drive any action → keyboard, touch, and gamepad all "just work," and rebinding is trivial.
+2. **Abstract actions** — a fixed set like `moveX`, `moveY`, `aimX`, `jump`, `attack`, `pause`. Gameplay reads only actions. Any device can drive any action → keyboard, touch and gamepad all "just work," and rebinding is trivial.
 
 ```js
 const actions = { moveX:0, moveY:0, jump:false, attack:false /* ... */ };
@@ -37,7 +37,7 @@ addEventListener('blur',    () => keys.clear());
 
 ## 3. Pointer Events: unify mouse + touch + pen
 
-- **Use Pointer Events (`pointerdown/move/up/cancel`) instead of separate mouse + touch listeners.** One API covers mouse, touch, and stylus, with `pointerId` for multitouch and `pressure`/`pointerType`.
+- **Use Pointer Events (`pointerdown/move/up/cancel`) instead of separate mouse + touch listeners.** One API covers mouse, touch and stylus, with `pointerId` for multitouch and `pressure`/`pointerType`.
 - Handle **`pointercancel`** (OS steals the touch) as a release — forgetting it strands buttons/joysticks "held."
 - Set CSS **`touch-action: none`** on the canvas and `preventDefault()` to stop scroll/zoom/pull-to-refresh eating input.
 - Convert client coords to canvas/world coords using `getBoundingClientRect()` and `devicePixelRatio`; don't assume clientX == canvas pixel.
@@ -95,7 +95,7 @@ function radialDeadzone(x, y, dz = 0.15) {
 - **Buffer discrete actions for a short window** (~100–150ms / ~6–8 frames) so an input pressed slightly before it's actionable still fires. Essential for platformers and fighting games — makes controls feel "tight" instead of "eating" inputs.
   - E.g. jump pressed 4 frames before landing → still jump on landing.
 - **Coyote time:** allow jump for a few frames *after* walking off a ledge — pairs with jump buffering; both dramatically improve platformer feel.
-- Store buffered inputs with a timestamp/frame stamp; consume when the action becomes valid, and expire after the window.
+- Store buffered inputs with a timestamp/frame stamp; consume when the action becomes valid and expire after the window.
 - **Poll gamepad and sample input at a fixed rate tied to your fixed-timestep** update for deterministic gameplay/netcode; buffering + fixed step is what makes combos/prediction reproducible.
 
 ---
@@ -116,10 +116,10 @@ function radialDeadzone(x, y, dz = 0.15) {
 ---
 
 ## Defaults to apply
-- **Always generate the two-layer input system**: raw devices → normalized `actions`, with `justPressed`/`justReleased` edges. Gameplay reads only actions, so keyboard+mouse, touch (nipplejs + buttons), and gamepad all work from one code path.
+- **Always generate the two-layer input system**: raw devices → normalized `actions`, with `justPressed`/`justReleased` edges. Gameplay reads only actions, so keyboard+mouse, touch (nipplejs + buttons) and gamepad all work from one code path.
 - **Bake in the safety defaults**: `event.code`, clear keys on blur, poll gamepad each frame, radial deadzone (~0.15) with re-normalization, `touch-action:none`, handle `pointercancel`.
 - **Include jump/input buffering (~120ms) + coyote time** in platformers/action templates by default — biggest feel win for cheap.
-- **Make bindings data-driven and persisted** so a rebinding screen is a small add, and auto-detect the active device to show correct button prompts.
+- **Make bindings data-driven and persisted** so a rebinding screen is a small add and auto-detect the active device to show correct button prompts.
 - **Semantic signs for move/steer/flight** are **not** defined here — open the
   **`controls` skill** (`.grok/skills/controls/SKILL.md`) so `steer`/`roll`
   mean player-left correctly. This file is plumbing; that skill is the sign

@@ -4,7 +4,7 @@ Project: Employee EPF Care
 
 Developed by HK SoftTech
 
-Act as a Senior Full Stack Software Architect, UI/UX Designer, Backend Engineer, Database Architect, Security Engineer, and SEO Specialist.
+Act as a Senior Full Stack Software Architect, UI/UX Designer, Backend Engineer, Database Architect, Security Engineer and SEO Specialist.
 
 Your task is to design and develop a complete, production-ready, enterprise-quality dynamic business consultancy website for the brand:
 
@@ -16,7 +16,7 @@ Target Market: All India
 
 Official business website objective:
 
-Build a trusted nationwide online consultancy platform that allows employees, employers, HR departments, and corporate organizations to explore consultancy services and directly connect through WhatsApp, phone calls, and online enquiry forms.
+Build a trusted nationwide online consultancy platform that allows employees, employers, HR departments and corporate organizations to explore consultancy services and directly connect through WhatsApp, phone calls and online enquiry forms.
 
 IMPORTANT: This must be a real, fully functional full-stack application, not a static website, UI prototype, or frontend-only template.
 
@@ -844,7 +844,7 @@ Do not use localStorage as a replacement for database persistence.
 
 Do not create buttons that do nothing.
 
-Every form, link, button, filter, search box, dashboard action, and navigation item must work.
+Every form, link, button, filter, search box, dashboard action and navigation item must work.
 
 If an external integration requires API credentials, implement its configuration interface and clearly document the missing credentials.
 
@@ -888,8 +888,8 @@ FINAL QUALITY STANDARD:
 
 The finished website must be suitable for a real Indian consultancy business serving customers nationwide.
 
-It must be visually premium, technically scalable, secure, maintainable, SEO-friendly, mobile responsive, and genuinely functional.
+It must be visually premium, technically scalable, secure, maintainable, SEO-friendly, mobile responsive and genuinely functional.
 
 The result should reflect the professional development standards of HK SoftTech.
 
-Do not stop after generating a homepage or design preview. Continue implementing the complete application until all specified modules are built, integrated, tested, and documented.
+Do not stop after generating a homepage or design preview. Continue implementing the complete application until all specified modules are built, integrated, tested and documented.

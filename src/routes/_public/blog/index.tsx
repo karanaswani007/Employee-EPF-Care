@@ -19,7 +19,7 @@ export const Route = createFileRoute("/_public/blog/")({
     const publicUrl = match.context.nav.settings.publicUrl;
     return pageHead({
       title: filtered ? "Search articles | Knowledge Centre" : "Knowledge Centre | PF, ESI and Payroll Articles",
-      description: "Plain-language articles on EPF, ESI, and payroll. General information, not legal advice.",
+      description: "Plain-language articles on EPF, ESI and payroll. General information, not legal advice.",
       path: "/blog",
       publicUrl,
       index: !filtered,
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/_public/blog/")({
             "@context": "https://schema.org",
             "@type": "Blog",
             name: "Knowledge centre",
-            description: "Plain-language articles on EPF, ESI, and payroll.",
+            description: "Plain-language articles on EPF, ESI and payroll.",
             blogPost: loaderData.posts.map((post) => ({
               "@type": "BlogPosting",
               headline: post.title,

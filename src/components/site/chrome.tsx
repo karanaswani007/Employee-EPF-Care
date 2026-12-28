@@ -27,7 +27,7 @@ export function Logo({ light = false }: { light?: boolean }) {
       </svg>
       <span className="leading-tight">
         <span className={`block font-display text-base font-semibold ${ink}`}>Employee EPF Care</span>
-        <span className={`block text-xs ${light ? "text-on-navy/80" : "text-muted"}`}>Consult · Support · Grow</span>
+        <span className={`block text-xs ${light ? "text-on-navy/80" : "text-muted"}`}>Hyderabad · PAN India</span>
       </span>
     </span>
   );
@@ -186,8 +186,8 @@ export function SiteHeader({ nav }: { nav: NavData }) {
             </Link>
           </nav>
           <div className="flex items-center gap-2">
-            <Link to="/contact" className={cn(btn(), "hidden sm:inline-flex")}>
-              Get Expert Help <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <Link to="/enquiry" className={cn(btn(), "hidden sm:inline-flex")}>
+              Online Enquiry <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <button
               type="button"
@@ -237,7 +237,8 @@ export function SiteHeader({ nav }: { nav: NavData }) {
             <Link to="/who-we-serve" className="mt-3 block py-2 font-semibold" onClick={close}>Who We Serve</Link>
             <Link to="/blog" search={{ q: "", category: "" }} className="block py-2 font-semibold" onClick={close}>Blog</Link>
             <Link to="/faq" className="block py-2 font-semibold" onClick={close}>FAQ</Link>
-            <Link to="/contact" className={`${btn()} mt-3 w-full`} onClick={close}>Get Expert Help</Link>
+            <Link to="/contact" className="block py-2 font-semibold" onClick={close}>Contact</Link>
+            <Link to="/enquiry" className={`${btn()} mt-3 w-full`} onClick={close}>Online Enquiry</Link>
           </nav>
         ) : null}
       </div>
@@ -285,6 +286,7 @@ export function SiteFooter({ nav }: { nav: NavData }) {
             <li><Link to="/who-we-serve" className="hover:underline">Who we serve</Link></li>
             <li><Link to="/faq" className="hover:underline">FAQ</Link></li>
             <li><Link to="/contact" className="hover:underline">Contact</Link></li>
+            <li><Link to="/enquiry" className="hover:underline">Online Enquiry</Link></li>
           </ul>
         </div>
         <div>

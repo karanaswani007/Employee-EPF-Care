@@ -1,6 +1,6 @@
 # Animations
 
-Interruptible animations, enter/exit transitions, and contextual icon animations.
+Interruptible animations, enter/exit transitions and contextual icon animations.
 
 ## Interruptible Animations
 
@@ -48,7 +48,7 @@ Don't animate a single large container. Break content into semantic chunks and a
 1. **Split** into logical groups (title, description, buttons)
 2. **Stagger** with ~100ms delay between groups
 3. **For titles**, consider splitting into individual words with ~80ms stagger
-4. **Combine** `opacity`, `blur`, and `translateY` for the enter effect
+4. **Combine** `opacity`, `blur` and `translateY` for the enter effect
 
 ### Code Example
 
@@ -184,7 +184,7 @@ Exit animations should be softer and less attention-grabbing than enter animatio
 
 ## Contextual Icon Animations
 
-When icons appear or disappear contextually (on hover, on state change), animate them with `opacity`, `scale`, and `blur` rather than just toggling visibility.
+When icons appear or disappear contextually (on hover, on state change), animate them with `opacity`, `scale` and `blur` rather than just toggling visibility.
 
 ### Motion Example
 

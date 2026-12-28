@@ -8,7 +8,7 @@ How to build a browser FPS that *feels* right (fast, snappy, weighty) and avoids
 
 A convincing FPS demo needs, in priority order:
 1. **Mouse-look + WASD movement** with pointer lock (yaw/pitch, clamped pitch).
-2. **One weapon that shoots** with a crosshair, muzzle flash, and hit feedback.
+2. **One weapon that shoots** with a crosshair, muzzle flash and hit feedback.
 3. **Something to shoot** — 3–8 targets or simple enemies with a hit reaction + death.
 4. **A hit indicator + score/ammo HUD.** Feedback is the game.
 5. **A bounded arena** with walls/cover and collision so you can't walk through geometry.
@@ -19,13 +19,13 @@ Do NOT try to ship AI pathfinding, multiple weapons with full inventory UI, relo
 
 ## 2. Controls & camera
 
-- **Pointer Lock** is mandatory (see MDN below). Request it from a **user gesture** (`canvas.addEventListener('click', () => canvas.requestPointerLock())`), show a "Click to play" blocker, and re-show it on `pointerlockchange` when `document.pointerLockElement === null`. Prefer `requestPointerLock({ unadjustedMovement: true })` to disable OS mouse acceleration for consistent aim; **fall back gracefully** if the returned Promise rejects with `NotSupportedError`.
+- **Pointer Lock** is mandatory (see MDN below). Request it from a **user gesture** (`canvas.addEventListener('click', () => canvas.requestPointerLock())`), show a "Click to play" blocker and re-show it on `pointerlockchange` when `document.pointerLockElement === null`. Prefer `requestPointerLock({ unadjustedMovement: true })` to disable OS mouse acceleration for consistent aim; **fall back gracefully** if the returned Promise rejects with `NotSupportedError`.
 - **Read `movementX`/`movementY` on `mousemove`, not `clientX/Y`.** While locked, `clientX/Y` are frozen; only the deltas update. `yaw -= movementX * sensitivity; pitch -= movementY * sensitivity`.
 - **Clamp pitch to just under ±90°** (`±89°`, i.e. `Math.PI/2 - 0.01`) so the camera never flips/gimbal-locks looking straight up/down.
 - **Yaw the body (a container), pitch the camera.** Standard rig: a yaw `Object3D` holding the camera; apply yaw to the container, pitch to the camera. Movement (`moveForward/moveRight`) uses body yaw only — never pitch — so looking up doesn't make you fly.
 - **Sensitivity + optional ADS zoom:** store a base sensitivity; when aiming-down-sights, lower FOV *and* scale sensitivity down proportionally so aim feels consistent.
 - **Add ESC-to-unlock** and pause. Only re-attach the `mousemove` handler while locked; detach on unlock so a paused game doesn't rotate.
-- **Movement feel:** acceleration + friction (not instant velocity), add sprint (Shift), crouch, and subtle **head-bob** driven by a sin wave of distance traveled (disable when idle). Optional: coyote-style step-up for small ledges. Air control should be reduced vs ground.
+- **Movement feel:** acceleration + friction (not instant velocity), add sprint (Shift), crouch and subtle **head-bob** driven by a sin wave of distance traveled (disable when idle). Optional: coyote-style step-up for small ledges. Air control should be reduced vs ground.
 - **FOV:** 75–90° vertical feels good for FPS; too low feels claustrophobic, too high distorts. Let the player adjust.
 
 ---
@@ -33,7 +33,7 @@ Do NOT try to ship AI pathfinding, multiple weapons with full inventory UI, relo
 ## 3. Weapon handling & the viewmodel
 
 ### ⚠️ Do NOT use a generated PHOTO as the weapon viewmodel.
-The single most common failure mode: the builder generates an **opaque JPG/PNG photo of a gun** and slaps it as a flat sprite/plane in the bottom-right of a 3D scene. It looks *wrong* — no parallax, wrong perspective, a hard rectangular edge, lighting that doesn't match the world, and it z-fights or clips into walls. **The world is 3D; the gun must be 3D too.**
+The single most common failure mode: the builder generates an **opaque JPG/PNG photo of a gun** and slaps it as a flat sprite/plane in the bottom-right of a 3D scene. It looks *wrong* — no parallax, wrong perspective, a hard rectangular edge, lighting that doesn't match the world and it z-fights or clips into walls. **The world is 3D; the gun must be 3D too.**
 
 **Instead:**
 - **Build the viewmodel from 3D geometry/code** — a few boxes/cylinders (`BoxGeometry`, `CylinderGeometry`) assembled into a low-poly gun, or a proper **glTF/GLB model** (right-handed, Y-up; verify +Z-forward orientation). Even a crude boxy gun made of primitives reads far better than a photo because it has real perspective and lighting.
@@ -42,8 +42,8 @@ The single most common failure mode: the builder generates an **opaque JPG/PNG p
 - If you must use a texture, it must be a **transparent PNG on correctly-perspectived geometry**, never a raw opaque photo on a screen-aligned quad.
 
 ### Shooting model
-- **Hitscan (raycast) for fast bullets** (pistols/rifles): on fire, `raycaster.setFromCamera({x:0,y:0}, camera)` (center of screen = crosshair) and `intersectObjects(targets)`. Take the nearest hit; apply damage. Instant, cheap, and what most shooters use.
-- **Projectiles for slow/arcing shots** (rockets, grenades): spawn a pooled mesh, move by velocity·delta, integrate gravity, and sweep-test for collisions (avoid tunneling — see bugs).
+- **Hitscan (raycast) for fast bullets** (pistols/rifles): on fire, `raycaster.setFromCamera({x:0,y:0}, camera)` (center of screen = crosshair) and `intersectObjects(targets)`. Take the nearest hit; apply damage. Instant, cheap and what most shooters use.
+- **Projectiles for slow/arcing shots** (rockets, grenades): spawn a pooled mesh, move by velocity·delta, integrate gravity and sweep-test for collisions (avoid tunneling — see bugs).
 - **Fire rate:** gate with a cooldown timer (`if (now - lastShot < fireInterval) return`), not per-frame or per-mousedown-event alone. Support hold-to-fire for automatics via a boolean set on mousedown/up.
 - **Recoil & spread:** kick the camera pitch/yaw up slightly per shot and recover over time (lerp back); add a small random cone to the ray direction that grows while firing continuously and shrinks when idle. This is 80% of "feel."
 - **Ammo + reload:** track `magazine`/`reserve`; block firing at 0; a timed reload that refills. Even a fake reload with a timer + HUD reads well.
@@ -53,12 +53,12 @@ The single most common failure mode: the builder generates an **opaque JPG/PNG p
 ## 4. Genre-specific "feel" (the juice)
 
 FPS feel is almost entirely feedback and responsiveness:
-- **Muzzle flash** (a brief additive sprite/light at the barrel, 1–2 frames), **shell/particle**, and a **tracer** for projectiles.
+- **Muzzle flash** (a brief additive sprite/light at the barrel, 1–2 frames), **shell/particle** and a **tracer** for projectiles.
 - **Screen shake** on fire and on taking damage (small, decaying camera offset).
 - **Hitmarker** (crosshair flashes / an X appears) + **hit sound** the instant a shot lands — the game must confirm every hit.
 - **Enemy hit reaction**: flash the material, knockback, a death animation/ragdoll or a satisfying pop.
 - **Weapon sway & bob**: viewmodel lags slightly behind fast mouse movement (lerp toward target offset) and bobs while walking.
-- **Sound is half the feel**: distinct fire, impact, reload, footstep, and empty-click sounds; unlock the audio context on first gesture.
+- **Sound is half the feel**: distinct fire, impact, reload, footstep and empty-click sounds; unlock the audio context on first gesture.
 - **Snappy input**: never add input lag; process shooting on the event but resolve in the fixed/render step. Aim assist is optional on mobile/gamepad.
 
 ---
@@ -84,12 +84,12 @@ FPS feel is almost entirely feedback and responsiveness:
 
 Concrete rules to apply:
 
-1. **NEVER render a weapon as a flat generated photo/JPG in a 3D FPS.** Build the viewmodel from Three.js primitives or load a glTF model, parent it to the camera, and render it as a separate overlay pass/layer so it never clips. A boxy code-built gun > a photorealistic sprite.
+1. **NEVER render a weapon as a flat generated photo/JPG in a 3D FPS.** Build the viewmodel from Three.js primitives or load a glTF model, parent it to the camera and render it as a separate overlay pass/layer so it never clips. A boxy code-built gun > a photorealistic sprite.
 2. **Pointer lock is mandatory and gesture-gated:** click-to-play blocker, `requestPointerLock({ unadjustedMovement:true })` with fallback, read `movementX/Y`, clamp pitch to ±89°, re-show blocker on unlock.
 3. **Separate yaw (body) from pitch (camera); movement uses yaw only.**
 4. **Default to hitscan** with a raycast from screen center; gate fire with a cooldown timer; add recoil + spread + recovery. Projectiles only for slow/arcing weapons, with sweep tests to prevent tunneling.
 5. **Ship juice, not features:** muzzle flash, hitmarker, hit sound, screen shake, enemy flash-on-hit. This makes a 1-weapon demo feel like a game.
-6. **Minimal scope:** one weapon, a handful of targets/enemies, an arena with collision, and a HUD (ammo + score). Pool bullets/enemies; dispose on cleanup.
+6. **Minimal scope:** one weapon, a handful of targets/enemies, an arena with collision and a HUD (ammo + score). Pool bullets/enemies; dispose on cleanup.
 7. **Provide a mobile fallback** (touch look + fire button) since pointer lock is desktop-only.
 
 ---

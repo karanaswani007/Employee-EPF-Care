@@ -36,9 +36,9 @@ Do not write `16-bit`, `retro JRPG`, or `chunky pixel-art` unless the user asks 
 
 Use these rules when the user attaches a reference, points to a local image, asks for consistency with an earlier generated image, or asks for an evolution/variant of an existing sprite:
 
-- Pass the reference to built-in `imagine_image_to_image` as a sandbox `file_path`, and `read_file` it so you can see it too. Do not assume a path string in the prompt is a visual input.
+- Pass the reference to built-in `imagine_image_to_image` as a sandbox `file_path` and `read_file` it so you can see it too. Do not assume a path string in the prompt is a visual input.
 - In the prompt, say `use the provided reference image as the visual reference`.
-- State what must stay fixed: silhouette family, palette, face/eyes, costume or markings, accessories, material language, and art style.
+- State what must stay fixed: silhouette family, palette, face/eyes, costume or markings, accessories, material language and art style.
 - State what may change: pose, animation phase, action energy, size progression, evolution traits, or FX intensity.
 - For animation sheets, preserve the same character identity in every cell and only change the animation pose or effect state.
 - For evolution lines, keep visible lineage markers while allowing larger silhouette, added details, or stronger colors per form.
@@ -48,11 +48,11 @@ Use these rules when the user attaches a reference, points to a local image, ask
 
 Use a layout guide when the sheet needs stronger geometric control than text alone can provide:
 
-- good fit: `3x3` and `4x4` prop packs, tileset-like atlases, fixed atlas rows, and non-directional 16-frame sequences such as casting, summoning, charging, death, or transformation
+- good fit: `3x3` and `4x4` prop packs, tileset-like atlases, fixed atlas rows and non-directional 16-frame sequences such as casting, summoning, charging, death, or transformation
 - possible fit: `3x3` large idles or showcase loops when earlier generations drift in scale, spacing, or edge safety
 - risky fit: four-direction walk sheets, because guide pressure can make directional poses too centered and reduce locomotion clarity
 
-When using a layout guide, pass the guide PNG's sandbox path to `imagine_image_to_image`. Use it only to understand the rows, columns, equal invisible frame slots, centering, spacing, and safe padding. Do not reproduce the guide: no visible boxes, no safe-area rectangles, no center marks, no labels, no borders, no guide background.
+When using a layout guide, pass the guide PNG's sandbox path to `imagine_image_to_image`. Use it only to understand the rows, columns, equal invisible frame slots, centering, spacing and safe padding. Do not reproduce the guide: no visible boxes, no safe-area rectangles, no center marks, no labels, no borders, no guide background.
 
 Keep the creative prompt agent-written. The layout guide only provides geometry; it must not replace the action plan, art style, identity lock, or containment rules.
 
@@ -101,7 +101,7 @@ For clean HD props, use mostly front-facing top-down RPG object view: upright ob
 
 ## Creature and FX Style
 
-For `creature`, `spell`, `projectile`, `impact`, `summon`, and `fx`:
+For `creature`, `spell`, `projectile`, `impact`, `summon` and `fx`:
 
 - strong silhouette
 - readable body colors or effect shape
@@ -145,7 +145,7 @@ For a compact attack-only sheet, describe:
 - follow-through
 - recovery
 
-For controllable heroes, main characters, and fixed-cell game sprites, write attack body prompts as body-only:
+For controllable heroes, main characters and fixed-cell game sprites, write attack body prompts as body-only:
 
 - no detached slash arc
 - no wide weapon trail
@@ -220,11 +220,11 @@ Avoid prompts like:
 - first row walk, second row attack, third row hurt, fourth row death
 - one big atlas containing every hero action
 
-For controllable heroes, main characters, and high-value player assets:
+For controllable heroes, main characters and high-value player assets:
 
-1. Generate each action as its own multi-row grid sheet, usually `2x2` for 4-frame actions, `2x3` for 6-frame actions, and `2x4`, `3x3`, `3x4`, or `4x4` for longer actions.
-2. Keep attack/shoot/cast body animation separate from projectile, muzzle flash, slash arc, weapon trail, impact, and dust unless the runtime explicitly supports wider per-action cells plus explicit origins.
-3. Process and visually QC each action independently for feet line, body center, scale, silhouette, and edge safety.
+1. Generate each action as its own multi-row grid sheet, usually `2x2` for 4-frame actions, `2x3` for 6-frame actions and `2x4`, `3x3`, `3x4`, or `4x4` for longer actions.
+2. Keep attack/shoot/cast body animation separate from projectile, muzzle flash, slash arc, weapon trail, impact and dust unless the runtime explicitly supports wider per-action cells plus explicit origins.
+3. Process and visually QC each action independently for feet line, body center, scale, silhouette and edge safety.
 4. Reject a body action when the body appears more than about 10-15% smaller than idle/run because a wide FX bbox forced it to shrink.
 5. Assemble a `4x4`, `5x5`, or custom engine atlas only after the separate action sheets pass QC.
 
@@ -263,12 +263,12 @@ Use a layout guide when a previous 3x3 result has uneven spacing, inconsistent s
 
 ### `4x4` non-directional action sequence
 
-Use for casting, summoning, charging, transformation, death, and other single-action loops:
+Use for casting, summoning, charging, transformation, death and other single-action loops:
 
 - exactly 16 equal cells in a `4x4` grid
 - read frames left-to-right across each row, then continue on the next row
 - describe each phase in order, from anticipation through peak action to settle or loop return
-- keep the subject identity stable while allowing pose, energy, and compact attached effects to change
+- keep the subject identity stable while allowing pose, energy and compact attached effects to change
 - use a layout guide when the action includes VFX, portals, circles, summons, or other elements that might cross cell boundaries
 
 Do not use this format as a shortcut for four unrelated hero actions. If the requested rows are different actions, treat it as a `hero_action_bundle` or `engine_atlas` delivery problem instead.

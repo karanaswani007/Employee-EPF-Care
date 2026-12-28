@@ -8,7 +8,7 @@ Pipeline steps (deterministic only — no creative generation):
   process  → extract + clean + sample in one shot
 
 This skill is designed for Grok Build (imagine_text_to_image + imagine_image_to_video).
-The script itself only needs ffmpeg, Pillow, and numpy.
+The script itself only needs ffmpeg, Pillow and numpy.
 """
 
 from __future__ import annotations

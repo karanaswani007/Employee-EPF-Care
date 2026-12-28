@@ -13,7 +13,7 @@ import { GROK_PROVIDERS } from "./providers";
  * is stored, so nothing changes.
  *
  * To sign out call `signOut()` below, NOT `authClient.signOut()`: the raw call
- * leaves the bearer token in place, and `onRequest` keeps re-attaching it, so
+ * leaves the bearer token in place and `onRequest` keeps re-attaching it, so
  * the visitor stays signed in.
  */
 export const authClient = createAuthClient({

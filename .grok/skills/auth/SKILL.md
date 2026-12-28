@@ -18,7 +18,7 @@ This app runs its **own** [Better Auth](https://better-auth.com) at
 via the `genericOAuth` plugin. This template wires **Google** and **X**.
 
 **Supported sign-in methods — use ONLY these three; nothing else is supported:
-Google, X, and email/password.** No other social/OAuth provider (GitHub, Apple,
+Google, X and email/password.** No other social/OAuth provider (GitHub, Apple,
 Discord, …), no magic links, passkeys, OTP, phone/SMS, or anonymous sign-in. Do
 not add entries to `GROK_PROVIDERS`. Method detail and the email/password switch
 (edit **only** `src/lib/auth/email-password.ts`): `references/sign-in-methods.md`.
@@ -87,7 +87,7 @@ Do all of this — the routes alone render the disabled branch:
 
 - **Sign in / out:** `signIn(providerId)` and `signOut()` from
   `@/lib/auth/client`; `GROK_PROVIDERS` renders the buttons. The popup,
-  bearer-token hand-off, and request attachment are internal — leave them alone.
+  bearer-token hand-off and request attachment are internal — leave them alone.
   Prefer `<UserButton />` (it handles the pending and failure states); `signOut()`
   rejects when deployed if the server never confirms — catch it. Never
   `authClient.signOut()`: it leaves the preview bearer token attached to every
@@ -96,14 +96,14 @@ Do all of this — the routes alone render the disabled branch:
   *loading OR signed out*, so never redirect on it alone); guard on
   `useCurrentUserState()`'s `isPending` instead. Gates (`SignedIn`, `SignedOut`,
   `SignInGate`, `RedirectToSignIn`, `UserButton`) live in `@/lib/auth/gates`.
-  CTA hard rules, skeleton, and cookie-SSR zero-flash: `references/session-ui.md`.
+  CTA hard rules, skeleton and cookie-SSR zero-flash: `references/session-ui.md`.
 - **Per-user data (mandatory):** every server function that touches per-user data
   must use the prewired `authMiddleware` and scope every read **and** write to
   `context.userId` — a Postgres driver has full DB access, so nothing else limits
   the query. Keep `user_id` columns `TEXT`; never trust a client-supplied user id;
   signed out, the middleware throws `UnauthorizedError` (401). Code and
   disabled-mode semantics: `references/per-user-data.md`.
-- **Security model:** headless broker, `__Host-` cookies + `trustedOrigins`, and
+- **Security model:** headless broker, `__Host-` cookies + `trustedOrigins` and
   Fetch-Metadata sibling isolation are already wired — never weaken them to make
   an error go away (`references/sign-in-methods.md` covers the model and the
   "Invalid origin" fix).

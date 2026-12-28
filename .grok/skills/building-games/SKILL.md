@@ -4,7 +4,7 @@ description: >
   Build browser games and interactive/canvas/3D experiences in this TanStack
   Start + React app. Use for any game, simulation, or WebGL/Canvas experience —
   2D or 3D, single-player. Covers the game loop & timing, 3D orientation/camera
-  conventions, collision, performance, assets, audio, save, game feel, and
+  conventions, collision, performance, assets, audio, save, game feel and
   per-genre playbooks. For WASD / vehicle / flight **input signs and inverted
   A/D**, open the **`controls`** skill — do not rely on this file or racing-kart
   alone. Triggers on "game", "minecraft", "fps", "platformer", "racing",
@@ -84,7 +84,7 @@ flight code.** That skill is the source of truth for:
 - Mandatory self-test + `window.__controlsTest` probe
 
 Do **not** treat `genres/racing-kart.md` as the only place steer signs live —
-planes, jetskis, and mechs never open it.
+planes, jetskis and mechs never open it.
 
 **Short reminder (full detail in `controls`):**
 
@@ -147,7 +147,7 @@ forward = (-sin(yaw), 0, -cos(yaw))
 
 - **Interactive 3D elements** (weapon viewmodels, characters, props, projectiles)
   → build from **3D geometry / glTF**, not a generated image. A flat photorealistic
-  JPG of a gun-in-hands used as an FPS viewmodel looks wrong, can't animate, and
+  JPG of a gun-in-hands used as an FPS viewmodel looks wrong, can't animate and
   (JPG has **no alpha**) renders as a black box. Parent a real 3D viewmodel to the
   camera as an overlay render layer.
 - Reserve image generation for **flat 2D** assets only (textures, sky/menu

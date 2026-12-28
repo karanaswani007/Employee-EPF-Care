@@ -1,4 +1,4 @@
-# What's pre-wired, and the env vars
+# What's pre-wired and the env vars
 
 ## `src/lib/auth/`
 
@@ -34,7 +34,7 @@
 else) in this sandbox.** Live preview sign-in works out of the box with **zero**
 env configuration: the server falls back to the baked preview client in
 `src/lib/auth/preview.ts`, derives the `*.grok-sandbox.com` origin per-request,
-mints a process-stable session secret, and persists sessions in embedded
+mints a process-stable session secret and persists sessions in embedded
 PGLite. Deployed apps get `GROK_AUTH_*` / `BETTER_AUTH_*` / `DATABASE_URL`
 injected by the platform — still not something you write into a file.
 

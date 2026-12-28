@@ -19,6 +19,7 @@ import { Route as PublicIndexRouteImport } from './routes/_public/index'
 import { Route as PublicAboutRouteImport } from './routes/_public/about'
 import { Route as PublicContactRouteImport } from './routes/_public/contact'
 import { Route as PublicDisclaimerRouteImport } from './routes/_public/disclaimer'
+import { Route as PublicEnquiryRouteImport } from './routes/_public/enquiry'
 import { Route as PublicFaqRouteImport } from './routes/_public/faq'
 import { Route as PublicPrivacyRouteImport } from './routes/_public/privacy'
 import { Route as PublicRefundRouteImport } from './routes/_public/refund'
@@ -92,6 +93,11 @@ const PublicContactRoute = PublicContactRouteImport.update({
 const PublicDisclaimerRoute = PublicDisclaimerRouteImport.update({
   id: '/disclaimer',
   path: '/disclaimer',
+  getParentRoute: () => PublicRouteRoute,
+} as any)
+const PublicEnquiryRoute = PublicEnquiryRouteImport.update({
+  id: '/enquiry',
+  path: '/enquiry',
   getParentRoute: () => PublicRouteRoute,
 } as any)
 const PublicFaqRoute = PublicFaqRouteImport.update({
@@ -230,6 +236,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof PublicAboutRoute
   '/contact': typeof PublicContactRoute
   '/disclaimer': typeof PublicDisclaimerRoute
+  '/enquiry': typeof PublicEnquiryRoute
   '/faq': typeof PublicFaqRoute
   '/privacy': typeof PublicPrivacyRoute
   '/refund': typeof PublicRefundRoute
@@ -264,6 +271,7 @@ export interface FileRoutesByTo {
   '/about': typeof PublicAboutRoute
   '/contact': typeof PublicContactRoute
   '/disclaimer': typeof PublicDisclaimerRoute
+  '/enquiry': typeof PublicEnquiryRoute
   '/faq': typeof PublicFaqRoute
   '/privacy': typeof PublicPrivacyRoute
   '/refund': typeof PublicRefundRoute
@@ -302,6 +310,7 @@ export interface FileRoutesById {
   '/_public/about': typeof PublicAboutRoute
   '/_public/contact': typeof PublicContactRoute
   '/_public/disclaimer': typeof PublicDisclaimerRoute
+  '/_public/enquiry': typeof PublicEnquiryRoute
   '/_public/faq': typeof PublicFaqRoute
   '/_public/privacy': typeof PublicPrivacyRoute
   '/_public/refund': typeof PublicRefundRoute
@@ -341,6 +350,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/disclaimer'
+    | '/enquiry'
     | '/faq'
     | '/privacy'
     | '/refund'
@@ -375,6 +385,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/disclaimer'
+    | '/enquiry'
     | '/faq'
     | '/privacy'
     | '/refund'
@@ -412,6 +423,7 @@ export interface FileRouteTypes {
     | '/_public/about'
     | '/_public/contact'
     | '/_public/disclaimer'
+    | '/_public/enquiry'
     | '/_public/faq'
     | '/_public/privacy'
     | '/_public/refund'
@@ -520,6 +532,13 @@ declare module '@tanstack/react-router' {
       path: '/disclaimer'
       fullPath: '/disclaimer'
       preLoaderRoute: typeof PublicDisclaimerRouteImport
+      parentRoute: typeof PublicRouteRoute
+    }
+    '/_public/enquiry': {
+      id: '/_public/enquiry'
+      path: '/enquiry'
+      fullPath: '/enquiry'
+      preLoaderRoute: typeof PublicEnquiryRouteImport
       parentRoute: typeof PublicRouteRoute
     }
     '/_public/faq': {
@@ -704,6 +723,7 @@ interface PublicRouteRouteChildren {
   PublicAboutRoute: typeof PublicAboutRoute
   PublicContactRoute: typeof PublicContactRoute
   PublicDisclaimerRoute: typeof PublicDisclaimerRoute
+  PublicEnquiryRoute: typeof PublicEnquiryRoute
   PublicFaqRoute: typeof PublicFaqRoute
   PublicPrivacyRoute: typeof PublicPrivacyRoute
   PublicRefundRoute: typeof PublicRefundRoute
@@ -720,6 +740,7 @@ const PublicRouteRouteChildren: PublicRouteRouteChildren = {
   PublicAboutRoute: PublicAboutRoute,
   PublicContactRoute: PublicContactRoute,
   PublicDisclaimerRoute: PublicDisclaimerRoute,
+  PublicEnquiryRoute: PublicEnquiryRoute,
   PublicFaqRoute: PublicFaqRoute,
   PublicPrivacyRoute: PublicPrivacyRoute,
   PublicRefundRoute: PublicRefundRoute,

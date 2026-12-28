@@ -2,7 +2,7 @@
 
 ## Favicon: hand-author `public/favicon.png`
 
-Every app gets one, and it works in live preview immediately (no host needed).
+Every app gets one and it works in live preview immediately (no host needed).
 
 - **Write the SVG by hand — never `imagine_text_to_image`.** It must stay crisp at 16px:
   one bold glyph or shape, flat fills from the app's design tokens, a square
@@ -44,5 +44,5 @@ consistent:
 - A maskable variant (`"purpose": "maskable"`) needs the glyph inside the
   center ~80% safe zone so launcher shapes don't clip it.
 - Wire the manifest `icons` array plus `theme_color` / `background_color`
-  from the app's design tokens, and read the 192 back to confirm it stays
+  from the app's design tokens and read the 192 back to confirm it stays
   legible.

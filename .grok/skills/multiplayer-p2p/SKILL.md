@@ -58,7 +58,7 @@ deliberately want to own the schema.
 
 ## Using the primitive
 
-`P2PRoom` is framework-free, and a "room" is just a rendezvous key — a lobby
+`P2PRoom` is framework-free and a "room" is just a rendezvous key — a lobby
 code, a 1:1 call id, a shared-document id, any string (≤64 chars). Any
 architecture sits on top of the same three calls:
 
@@ -105,7 +105,7 @@ Patterns:
 ## Diagnostics
 
 Each entry in `p2p.peers` carries `connectionState`, `rttMs` (data-channel
-ping), and `candidateType` (`host`/`srflx` = direct). To override STUN, add
+ping) and `candidateType` (`host`/`srflx` = direct). To override STUN, add
 `VITE_STUN_URLS` (comma-separated) to `.grok/app-env.json` and **restart the dev
 server** (Vite reads env at startup; HMR will not pick it up) — never write a
 `.env` in this sandbox.

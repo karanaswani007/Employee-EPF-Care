@@ -71,7 +71,7 @@ this.events.once('shutdown', () => { this.enemies.length = 0; });
 
 ### Cleanup rule
 
-On `shutdown`, Phaser auto-destroys the scene's display list, tweens, timers and input. But **external references, global timers, DOM listeners, EventEmitter subscriptions on cross-scene emitters, and pooled arrays are yours to clear**. A destroyed GameObject still registered on an emitter is a classic crash. Always `this.events.once('shutdown', cleanup)`.
+On `shutdown`, Phaser auto-destroys the scene's display list, tweens, timers and input. But **external references, global timers, DOM listeners, EventEmitter subscriptions on cross-scene emitters and pooled arrays are yours to clear**. A destroyed GameObject still registered on an emitter is a classic crash. Always `this.events.once('shutdown', cleanup)`.
 
 ---
 
@@ -165,7 +165,7 @@ const objs = map.getObjectLayer('Objects').objects;
 - **Static layers** (`createLayer`) are fast (culled, batched). Dynamic tile edits use the same layer API (`putTileAt`, `removeTileAt`) — layers are dynamic in current Phaser.
 - Set collision by **property** or by tile index/array; visualize with `layer.renderDebug(graphics)`.
 - Cull off-screen tiles automatically via the camera; keep tile layers reasonably sized, split huge worlds into chunks.
-- Use **object layers** for spawn points, triggers, and entity placement instead of hardcoding coordinates.
+- Use **object layers** for spawn points, triggers and entity placement instead of hardcoding coordinates.
 
 ---
 
@@ -228,7 +228,7 @@ b.disableBody(true, true);               // deactivate + hide, returns to pool
 - Prefer **static** physics bodies / static tile layers for non-moving geometry.
 - Minimize per-frame `Text` updates and `Graphics` re-draws (redrawing a Graphics every frame is expensive) — cache to a texture (`generateTexture`) or use bitmap fonts.
 - Avoid per-frame allocations in `update`; reuse vectors/objects.
-- Destroy tweens, timers (`this.time` events), and particle emitters on `SHUTDOWN`; clear pooled arrays.
+- Destroy tweens, timers (`this.time` events) and particle emitters on `SHUTDOWN`; clear pooled arrays.
 - Lazy-load per-level assets in that level's preload; unload with `this.textures.remove` / `this.cache` when leaving big levels.
 - Smaller canvas + FIT upscale on low-end mobile; consider `Phaser.CANVAS` fallback only if WebGL is unavailable (WebGL is default and much faster).
 - Profile with the browser FPS meter and `game.loop.actualFps`; Phaser 4's WebGPU path reduces CPU draw-call overhead further.
@@ -256,7 +256,7 @@ b.disableBody(true, true);               // deactivate + hide, returns to pool
 - **Default to Phaser (v3 API) for any 2D game**; scaffold the **Boot → Preload(progress bar) → Menu → Game → parallel UI → Pause/GameOver** scene stack automatically.
 - **Always put per-run state reset in `init()`** and register a `this.events.once('shutdown', cleanup)` in every gameplay scene — this alone eliminates the most common generated-game bug (broken restart).
 - **Choose Arcade physics by default; only emit Matter when the physics is the game.** Encode the decision table above in the builder's engine-selection step.
-- **Emit object pools (Groups with `maxSize` + recycle via `disableBody`) for bullets/enemies/particles** rather than create/destroy, and **texture atlases** for all sprites.
+- **Emit object pools (Groups with `maxSize` + recycle via `disableBody`) for bullets/enemies/particles** rather than create/destroy and **texture atlases** for all sprites.
 - Use **`Scale.FIT` + fixed design resolution + `CENTER_BOTH`** as the responsive default; add a rotate-device overlay for orientation-locked games.
 - Load levels from **Tiled JSON tilemaps** with collision-by-property and object layers for spawns, instead of hardcoded coordinates.
 - Decouple scenes via a **shared EventEmitter + Registry**, never direct scene references.

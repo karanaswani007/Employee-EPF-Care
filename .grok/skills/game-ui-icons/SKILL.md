@@ -2,7 +2,7 @@
 name: game-ui-icons
 description: >
   Deep guide for game UI assets: buttons with interaction states, panels,
-  bars, wordmark logos, and icon sets. Use whenever generating game UI
+  bars, wordmark logos and icon sets. Use whenever generating game UI
   elements, HUD assets, inventory icons, icon sets, buttons, or title
   logos. Complements game-asset-core.
 metadata:

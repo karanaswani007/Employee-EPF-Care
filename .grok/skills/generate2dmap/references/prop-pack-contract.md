@@ -2,7 +2,7 @@
 
 Prop packs batch multiple small static map props into one generated sheet, then extract each cell into a transparent prop PNG. Square prop packs are for compact props only, not for floors, platforms, bridges, walls, or other wide/collision-critical scene objects.
 
-Use prop packs to reduce repeated image-generation calls and prompt overhead. They trade per-prop control for speed, so use them only when the props can share one style, scale, perspective, and quality bar.
+Use prop packs to reduce repeated image-generation calls and prompt overhead. They trade per-prop control for speed, so use them only when the props can share one style, scale, perspective and quality bar.
 
 ## When To Use
 
@@ -36,7 +36,7 @@ Classify every object before choosing a generation shape:
 
 Only `compact_prop` objects may use square `2x2`, `3x3`, or `4x4` prop packs. Everything else must use one-by-one generation, a strip/tileset workflow, custom wide cells, or engine-native tile/object layers.
 
-Do not mix strategy classes in one sheet. A sheet of small rocks, crates, lamps, and grass is acceptable. A sheet that mixes rocks with platforms, floor pieces, gates, ladders, or spike hazards is not acceptable.
+Do not mix strategy classes in one sheet. A sheet of small rocks, crates, lamps and grass is acceptable. A sheet that mixes rocks with platforms, floor pieces, gates, ladders, or spike hazards is not acceptable.
 
 ## Sheet Size Selection
 
@@ -65,7 +65,7 @@ python3 .grok/skills/generate2dsprite/scripts/make_layout_guide.py \
   --output assets/props/raw/<name>-layout-guide.png
 ```
 
-Pass the guide PNG's sandbox path to `imagine_image_to_image`. Tell the model to use it only for invisible slot count, spacing, centering, and safe padding. The output must not copy guide boxes, safe-area rectangles, center marks, labels, borders, or guide background.
+Pass the guide PNG's sandbox path to `imagine_image_to_image`. Tell the model to use it only for invisible slot count, spacing, centering and safe padding. The output must not copy guide boxes, safe-area rectangles, center marks, labels, borders, or guide background.
 
 ```text
 Create exactly one <ROWS>x<COLS> prop sheet for a top-down 2D RPG map.
@@ -73,7 +73,7 @@ Each cell contains one separate static environmental prop from this list, in row
 1. <prop>
 2. <prop>
 ...
-All props share the same biome, palette, camera angle, selected map art style, and scale.
+All props share the same biome, palette, camera angle, selected map art style and scale.
 Use clean hand-painted HD 2D game asset style by default: crisp silhouettes, smooth surfaces, low texture noise, controlled accent lighting. Do not make pixel art unless the user asked for it.
 Mostly front-facing top-down RPG object view: upright objects are vertical and centered, with only a small visible top face. Avoid strong isometric diagonal rotation; crates and barrels should not become diamond-shaped or tilted unless the user explicitly asks for isometric art.
 Full object visible, centered in its own cell, crisp but not chunky outlines.
@@ -133,7 +133,7 @@ assets/props/<label>/prop.png
 assets/props/forest-prop-pack.json
 ```
 
-The manifest contains source cell coordinates, crop boxes, alpha bounds, extracted image size, component counts, and `edge_touch` flags.
+The manifest contains source cell coordinates, crop boxes, alpha bounds, extracted image size, component counts and `edge_touch` flags.
 
 If the first pack fails because large props touch cell edges, regenerate with stricter occupancy wording such as `each prop must fit inside the central 50% of its cell`. Do not pass a failed pack by relaxing QC unless the clipped asset is intentionally discarded.
 

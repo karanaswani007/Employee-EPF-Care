@@ -25,7 +25,7 @@ ffmpeg -y -i banner-raw.jpg \
 node scripts/write-atomic.mjs /workspace/.grok/x-banner.jpg.tmp public/x-banner.jpg
 ```
 
-**Safe lockup.** Unlike the centered `og.jpg` card, keep title, tagline, and
+**Safe lockup.** Unlike the centered `og.jpg` card, keep title, tagline and
 other critical content inside the **left-most 50% × top-most 80%** of the
 finished 1200×264. Feed chrome overlays the **right ~25%** and **bottom
 ~20%**, so lettering there clashes. Raise the lockup above the midline (do

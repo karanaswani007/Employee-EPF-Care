@@ -1,6 +1,6 @@
 # Genre Playbook — Board & Card Games (Chess, Checkers, Tic-Tac-Toe, Card games)
 
-Turn-based logic games where correctness *is* the game: an illegal move or a flaky turn transition breaks trust instantly. The genre is about a clean **turn state machine**, **rigorous legal-move validation**, and (for solo play) a **minimax / alpha-beta AI**. Almost always 2D (Canvas/DOM/Phaser); rendering is trivial, logic is everything. Read `../threejs-foundational.md` for general structure; this file is about game-logic correctness.
+Turn-based logic games where correctness *is* the game: an illegal move or a flaky turn transition breaks trust instantly. The genre is about a clean **turn state machine**, **rigorous legal-move validation** and (for solo play) a **minimax / alpha-beta AI**. Almost always 2D (Canvas/DOM/Phaser); rendering is trivial, logic is everything. Read `../threejs-foundational.md` for general structure; this file is about game-logic correctness.
 
 ---
 
@@ -23,18 +23,18 @@ Model the game as an explicit finite state machine — never as ad-hoc booleans 
 - **States (typical):** `PlayerTurn (idle → pieceSelected → moveConfirmed)` → `Resolving/Animating` → `CheckWinCondition` → `OpponentTurn` → … → `GameOver`.
 - **One source of truth for `currentPlayer`.** Only accept input during that player's `idle`/`selecting` state; **ignore all input while animating or during the AI's turn** (a top bug: clicking during resolution corrupts state or lets a player move twice).
 - **Strict transitions:** select piece → show legal moves → choose destination → validate → apply move → switch player → check terminal conditions. Each step gated; no shortcuts.
-- **Undo/history:** keep a move stack (and/or full state snapshots) — enables undo, threefold-repetition detection, and replay. Store enough to reverse a move (captured piece, castling/en-passant flags).
-- **Determinism:** the model must be pure and reproducible; the view only reflects it. This makes AI, undo, and (later) networking possible.
+- **Undo/history:** keep a move stack (and/or full state snapshots) — enables undo, threefold-repetition detection and replay. Store enough to reverse a move (captured piece, castling/en-passant flags).
+- **Determinism:** the model must be pure and reproducible; the view only reflects it. This makes AI, undo and (later) networking possible.
 
 ---
 
 ## 3. Legal-move validation (get this exactly right)
 
 - **Generate, then filter.** Produce candidate moves per piece, then remove illegal ones. **Only offer/accept legal moves** — highlight them; reject clicks on illegal squares.
-- **Chess "leaves your king in check" rule (the classic omission):** a move is illegal if, *after* making it, your own king is attacked. Implement by making the move on a copy, checking if your king is attacked, and rejecting if so. This automatically handles pins — don't try to special-case pins.
-- **Special chess rules to not forget:** castling (king & rook unmoved, squares empty, king not in/through/into check), en passant (only immediately after the enemy pawn's two-square move), pawn promotion, and the 50-move / threefold-repetition / stalemate draws. These are exactly why `chess.js` exists.
+- **Chess "leaves your king in check" rule (the classic omission):** a move is illegal if, *after* making it, your own king is attacked. Implement by making the move on a copy, checking if your king is attacked and rejecting if so. This automatically handles pins — don't try to special-case pins.
+- **Special chess rules to not forget:** castling (king & rook unmoved, squares empty, king not in/through/into check), en passant (only immediately after the enemy pawn's two-square move), pawn promotion and the 50-move / threefold-repetition / stalemate draws. These are exactly why `chess.js` exists.
 - **Terminal detection:** checkmate = in check AND no legal moves; stalemate = not in check AND no legal moves (a draw, not a loss — a very common bug is scoring stalemate as a win). For tic-tac-toe/connect-4, check all lines after each move and also detect a full-board draw.
-- **Card games:** validate legality against the rules (can you play this card now?), keep hidden information hidden (trivial in single-player; true hidden-info enforcement needs a server, which is out of scope on this deploy target), and shuffle with an unbiased algorithm (**Fisher–Yates**, not `sort(() => Math.random()-0.5)` which is biased).
+- **Card games:** validate legality against the rules (can you play this card now?), keep hidden information hidden (trivial in single-player; true hidden-info enforcement needs a server, which is out of scope on this deploy target) and shuffle with an unbiased algorithm (**Fisher–Yates**, not `sort(() => Math.random()-0.5)` which is biased).
 
 ---
 
@@ -59,7 +59,7 @@ For **perfect-information, deterministic** games (chess, checkers, tic-tac-toe, 
 - **(Chess) Missing en passant / castling-through-check / promotion / draw rules** → use `chess.js` instead of hand-rolling.
 - **Scoring stalemate as a win** → stalemate is a draw; checkmate = in check + no legal moves.
 - **Biased shuffle** (`sort(Math.random)`) → use Fisher–Yates.
-- **State in the DOM/sprites, not a model** → makes AI, undo, and win-checks unreliable; keep a pure model.
+- **State in the DOM/sprites, not a model** → makes AI, undo and win-checks unreliable; keep a pure model.
 - **AI blocks the main thread** → search in a Web Worker or time-boxed/iterative; keep the UI responsive.
 - **Minimax min/max sign errors** → a classic; test against known positions (mate-in-1, forced draws).
 - **No move history** → can't undo or detect repetition; keep a reversible move stack.
@@ -71,7 +71,7 @@ For **perfect-information, deterministic** games (chess, checkers, tic-tac-toe, 
 1. **For chess, default to `chess.js` (rules/validation/mate) + a board UI lib** rather than hand-rolling. Hand-roll only simple games (tic-tac-toe, connect-4, checkers) or when asked.
 2. **Model the game as an explicit turn state machine with one `currentPlayer` source of truth; ignore input during animation/AI turns.** Keep a pure model separate from the view + a reversible move history.
 3. **Only ever present and accept LEGAL moves** (generate → filter → highlight). For chess, reject any move that leaves your own king in check.
-4. **Detect terminal states correctly** — checkmate vs stalemate (draw!), draws, and full-board ties.
+4. **Detect terminal states correctly** — checkmate vs stalemate (draw!), draws and full-board ties.
 5. **AI = minimax + alpha-beta pruning with a heuristic eval; depth = difficulty; run in a Web Worker / time-boxed so the UI never freezes.** Use MCTS/heuristics (not plain minimax) for hidden-info card games; shuffle with Fisher–Yates.
 6. **Minimal scope:** correct rules + turn FSM + legal-move UI + win/draw detection + one AI opponent. Correctness beats features here.
 

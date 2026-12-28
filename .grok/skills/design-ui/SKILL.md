@@ -3,9 +3,9 @@ name: design-ui
 description: >
   Design and build polished, non-generic UI for this TanStack Start + React +
   Tailwind v4 + shadcn/Radix app. Use whenever you create or restyle any
-  interface surface — pages, landing pages, dashboards, forms, modals, nav, and
+  interface surface — pages, landing pages, dashboards, forms, modals, nav and
   game overlays (start screens, HUD, menus). Covers design tokens, layout,
-  typography, color, spacing, motion, and the anti-"AI-slop" rules that keep
+  typography, color, spacing, motion and the anti-"AI-slop" rules that keep
   output from looking generic. Triggers on "design", "UI", "make it look good",
   "polish", "landing page", "theme", "style", "redesign", "ugly", "clean up".
 metadata:
@@ -33,7 +33,7 @@ the `building-games` skill; this skill governs the DOM UI layered over it.)
 
 Define the system once, then compose from it. **Never** sprinkle ad-hoc values.
 
-- **Tokens in CSS (Tailwind v4 is CSS-first).** Put the palette, radii, and fonts
+- **Tokens in CSS (Tailwind v4 is CSS-first).** Put the palette, radii and fonts
   in `src/styles.css` under `@theme` as CSS variables; consume them as Tailwind
   utilities. One source of truth.
   ```css
@@ -94,7 +94,7 @@ Define the system once, then compose from it. **Never** sprinkle ad-hoc values.
   importance. See `references/typography.md` and `references/surfaces.md`.
 - Use real layout structure (grid/flex, container max-widths), not absolute-position
   hacks. Align to a consistent grid.
-- Empty states, loading states, and error states are part of the design — don't
+- Empty states, loading states and error states are part of the design — don't
   ship blank/janky intermediate states.
 
 ## 5. Motion (subtle, purposeful)
@@ -107,7 +107,7 @@ Define the system once, then compose from it. **Never** sprinkle ad-hoc values.
 
 The gameplay canvas is owned by `building-games`. This skill styles the **DOM
 overlay**: start/"click to play" screen, HUD, score, menus, pause, mobile
-controls. Keep overlay readable over the canvas (backdrop, contrast), and keep it
+controls. Keep overlay readable over the canvas (backdrop, contrast) and keep it
 out of the pointer-lock/gameplay input path.
 
 ---

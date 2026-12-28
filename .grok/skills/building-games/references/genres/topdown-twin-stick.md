@@ -52,7 +52,7 @@ A single weapon + one enemy type spawning in waves + juicy hit feedback is alrea
 
 - **Screen shake** on shooting and explosions (small, decaying).
 - **Hit flash** (tint enemy white for 1–2 frames) + **knockback** + **hit-stop** (freeze the game for a few ms on a big hit) — hit-stop is a huge, cheap feel win.
-- **Muzzle flash, bullet tracers, and impact particles.**
+- **Muzzle flash, bullet tracers and impact particles.**
 - **Enemy death**: pop into particles/gibs + a sound + score popup + occasional slow-mo on a big kill.
 - **Weapon feel:** spread/recoil for shotguns, fast tiny bullets for SMGs; controller rumble if available.
 - **Readable bullets:** player bullets and enemy bullets must be visually distinct (color/size) so the player can dodge — critical in bullet-hell density.
@@ -89,7 +89,7 @@ A single weapon + one enemy type spawning in waves + juicy hit feedback is alrea
 
 ## Sources
 - MDN — 2D collision detection (circle/AABB): https://developer.mozilla.org/en-US/docs/Games/Techniques/2D_collision_detection
-- Red Blob Games — 2D visibility, grids, pathfinding, and vector math: https://www.redblobgames.com/
+- Red Blob Games — 2D visibility, grids, pathfinding and vector math: https://www.redblobgames.com/
 - Steering Behaviors (Reynolds — seek/flee/separation), classic reference: https://www.red3d.com/cwr/steer/
 - Phaser — cameras (follow, deadzone, bounds): https://docs.phaser.io/phaser/concepts/cameras
 - Phaser — Groups & object pooling: https://docs.phaser.io/phaser/concepts/gameobjects/group

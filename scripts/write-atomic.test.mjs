@@ -124,7 +124,7 @@ test("a staged file on another filesystem is refused, not copied", () => {
   assert.equal(readFileSync(target, "utf8"), "old card");
 });
 
-test("cli: hands the file over, and refuses a temp staged in public/", () => {
+test("cli: hands the file over and refuses a temp staged in public/", () => {
   const root = makeWorkspace();
   writeFileSync(join(root, ".grok/og.jpg.tmp"), "new card");
   const ok = spawnSync(
