@@ -261,8 +261,8 @@ function HeroPanel() {
   return (
     <aside className="overflow-hidden rounded-2xl border border-line bg-card shadow-card">
       <img
-        src="/favicon.png"
-        alt="Employee EPF Care India company logo"
+        src="/employee-epf-care.png"
+        alt="Employee EPF Care company logo"
         width={1536}
         height={1024}
         className="block h-auto w-full"

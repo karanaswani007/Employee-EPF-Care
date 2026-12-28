@@ -4,7 +4,7 @@ import { AdminLayout } from "@/components/admin/shell";
 export const Route = createFileRoute("/admin")({
   head: () => ({
     meta: [
-      { title: "Staff desk | Employee EPF Care India" },
+      { title: "Staff desk | Employee EPF Care" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),

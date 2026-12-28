@@ -8,7 +8,7 @@ export const Route = createFileRoute("/$")({
   },
   head: () => ({
     meta: [
-      { title: "Page not found | Employee EPF Care India" },
+      { title: "Page not found | Employee EPF Care" },
       { name: "description", content: "That address is not on this site." },
       { name: "robots", content: "noindex, nofollow" },
     ],

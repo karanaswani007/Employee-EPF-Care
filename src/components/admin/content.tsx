@@ -330,6 +330,7 @@ export function SettingsPanel() {
   const [form, setForm] = useState<Settings | null>(null);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
+  const [uploadError, setUploadError] = useState("");
   useEffect(() => { void getSettingsAdmin().then(setForm); }, []);
   if (!form) return <p className="text-muted">Loading settings…</p>;
   const steps = parseProcess(form.processJson);
@@ -361,13 +362,43 @@ export function SettingsPanel() {
         <Area label="Banner text" value={form.bannerBody} onChange={(value) => set("bannerBody", value)} />
         <fieldset className="grid gap-3 rounded-2xl border border-line bg-paper p-4 sm:p-5">
           <legend className="px-2 font-display text-lg font-semibold text-navy">Founder profile</legend>
-          <p className="text-sm text-muted">These details appear publicly on the About page. Use a direct HTTPS image URL and public profile links.</p>
+          <p className="text-sm text-muted">These details appear publicly on the About page. Upload a professional portrait or use an HTTPS image URL.</p>
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="Founder name" value={form.founderName} onChange={(value) => set("founderName", value)} />
             <Field label="Founder role" value={form.founderRole} onChange={(value) => set("founderRole", value)} />
           </div>
           <Area label="Founder biography" value={form.founderBio} onChange={(value) => set("founderBio", value)} />
-          <Field label="Professional portrait image URL (HTTPS)" value={form.founderPhoto} onChange={(value) => set("founderPhoto", value)} />
+          <label className="grid gap-1 text-sm font-semibold">
+            Upload professional portrait
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              className="block w-full rounded-lg border border-line bg-card px-3 py-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-navy file:px-3 file:py-2 file:text-sm file:font-semibold file:text-on-navy"
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                if (!file) return;
+                setUploadError("");
+                if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+                  setUploadError("Choose a JPG, PNG, or WebP image.");
+                  event.target.value = "";
+                  return;
+                }
+                if (file.size > 3 * 1024 * 1024) {
+                  setUploadError("The portrait must be smaller than 3 MB.");
+                  event.target.value = "";
+                  return;
+                }
+                const reader = new FileReader();
+                reader.onload = () => {
+                  if (typeof reader.result === "string") set("founderPhoto", reader.result);
+                };
+                reader.onerror = () => setUploadError("Could not read this image. Try another file.");
+                reader.readAsDataURL(file);
+              }}
+            />
+          </label>
+          {uploadError ? <p className="text-sm text-danger">{uploadError}</p> : null}
+          <Field label="Or portrait image URL (HTTPS)" value={form.founderPhoto.startsWith("data:image/") ? "" : form.founderPhoto} onChange={(value) => set("founderPhoto", value)} />
           {form.founderPhoto.trim() ? (
             <div className="flex items-center gap-3 rounded-xl border border-line bg-card p-3">
               <img
@@ -378,7 +409,12 @@ export function SettingsPanel() {
                 decoding="async"
                 referrerPolicy="no-referrer"
               />
-              <p className="text-sm text-muted">Portrait preview. A clear, square-cropped professional photo works best.</p>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm text-muted">Portrait preview. A clear, square-cropped professional photo works best.</p>
+                <button type="button" className="mt-2 text-sm text-danger underline" onClick={() => set("founderPhoto", "")}>
+                  Remove portrait
+                </button>
+              </div>
             </div>
           ) : (
             <p className="text-xs text-muted">Optional. If left blank, the About page shows the founder’s initials instead.</p>

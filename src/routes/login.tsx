@@ -15,7 +15,7 @@ type LoginStatus = { ready: boolean; recoveryReady: boolean; setupHint: SetupHin
 export const Route = createFileRoute("/login")({
   head: () => ({
     meta: [
-      { title: "Staff sign in | Employee EPF Care India" },
+      { title: "Staff sign in | Employee EPF Care" },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),

@@ -10,7 +10,7 @@ export const Route = createRootRoute({
     const nav = match.context as {
       nav?: { settings: { seoTitle: string; seoDescription: string; gscVerification: string } };
     };
-    const title = nav.nav?.settings.seoTitle || "Employee EPF Care India";
+    const title = nav.nav?.settings.seoTitle || "Employee EPF Care";
     const description =
       nav.nav?.settings.seoDescription ||
       "Independent PF, ESI, payroll and employer compliance consultancy across India.";
@@ -30,7 +30,7 @@ export const Route = createRootRoute({
     return {
       meta,
       links: [
-        { rel: "icon", type: "image/png", href: "/favicon.png" },
+        { rel: "icon", type: "image/png", href: "/employee-epf-care.png" },
         { rel: "stylesheet", href: appCss },
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
         { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },

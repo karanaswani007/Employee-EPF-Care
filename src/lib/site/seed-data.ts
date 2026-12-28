@@ -4,13 +4,13 @@ const baseDisclaimer =
   "This is independent consultancy guidance. It is not legal, tax, or government advice, and it is not a promise that any claim, transfer, or filing will be accepted.";
 
 export const settingsSeed = {
-  brandName: "Employee EPF Care India",
+  brandName: "Employee EPF Care",
   tagline: "Consult · Support · Grow",
   topbarLabel: "Trusted consultancy for PF, EPF, ESI and employer compliance",
   founderName: "Kamal Shukla",
   founderRole: "Founder",
   founderBio:
-    "Kamal Shukla founded Employee EPF Care India to help employees, employers, and HR teams understand provident fund, ESI, payroll, and compliance questions. The practice explains options and helps people prepare for official processes. It does not replace EPFO, ESIC, or the Income Tax Department, and it does not promise a particular outcome.",
+    "Kamal Shukla founded Employee EPF Care to help employees, employers, and HR teams understand provident fund, ESI, payroll, and compliance questions. The practice explains options and helps people prepare for official processes. It does not replace EPFO, ESIC, or the Income Tax Department, and it does not promise a particular outcome.",
   founderPhoto: "",
   founderLinkedin: "",
   founderFacebook: "",
@@ -18,7 +18,7 @@ export const settingsSeed = {
   founderInstagram: "",
   aboutHeading: "Building trust. Delivering clear guidance.",
   aboutBody:
-    "Employee EPF Care India is a consultancy for people and organisations across India who need help understanding PF, ESI, payroll, and employer compliance. We explain the process, the documents usually required, and the questions worth asking before you file anything on a government portal. We are an independent practice. We are not a government office and we are not an authorised partner of EPFO or any employer.",
+    "Employee EPF Care is a consultancy for people and organisations across India who need help understanding PF, ESI, payroll, and employer compliance. We explain the process, the documents usually required, and the questions worth asking before you file anything on a government portal. We are an independent practice. We are not a government office and we are not an authorised partner of EPFO or any employer.",
   mission:
     "To explain compliance in plain language so employees, employers, and HR teams can take the next step with fewer surprises.",
   vision:
@@ -44,7 +44,7 @@ export const settingsSeed = {
   instagram: "",
   footerBlurb:
     "Independent consultancy for PF, EPF, ESI, payroll, and employer compliance across India.",
-  heroKicker: "Employee EPF Care India",
+  heroKicker: "Employee EPF Care",
   heroHeading: "Your Trusted Partner for PF, EPF, ESI, Payroll & Employer Compliance.",
   heroSub:
     "Consultancy support for employees, employers, HR teams, and organisations across India. We explain options. We do not guarantee claims, refunds, or government decisions.",
@@ -60,7 +60,7 @@ export const settingsSeed = {
   gaId: "",
   gscVerification: "",
   whatsappMessage:
-    "Hello, I would like to speak with Employee EPF Care India about a compliance question.",
+    "Hello, I would like to speak with Employee EPF Care about a compliance question.",
 };
 
 type Point = { title: string; body: string };
@@ -474,7 +474,7 @@ export const faqsSeed = [
     category: "About this consultancy",
     question: "Are you an official EPFO or ESIC partner?",
     answer:
-      "No. Employee EPF Care India is an independent consultancy founded by Kamal Shukla. We are not a government department and we are not an authorised partner of EPFO, ESIC, or the Income Tax Department.",
+      "No. Employee EPF Care is an independent consultancy founded by Kamal Shukla. We are not a government department and we are not an authorised partner of EPFO, ESIC, or the Income Tax Department.",
     sort: 10,
   },
   {
@@ -556,7 +556,7 @@ The member needs a UAN, and the KYC that the establishment approved has to agree
 
 ## What this consultancy will not say
 
-We will not tell you that a claim is guaranteed, and we will not quote a number of days in which EPFO will pay. Those outcomes are not ours to promise. We also will not ask for your password or OTP. If someone does, they are not acting for Employee EPF Care India.
+We will not tell you that a claim is guaranteed, and we will not quote a number of days in which EPFO will pay. Those outcomes are not ours to promise. We also will not ask for your password or OTP. If someone does, they are not acting for Employee EPF Care.
 
 ## A sensible order
 
@@ -625,7 +625,7 @@ export const legalSeed = [
     title: "Privacy Policy",
     body: `${reviewBanner}
 
-This policy describes the public website of Employee EPF Care India, an independent consultancy founded by Kamal Shukla.
+This policy describes the public website of Employee EPF Care, an independent consultancy founded by Kamal Shukla.
 
 ## What the enquiry form collects
 
@@ -658,7 +658,7 @@ Use the contact form. Add the word “privacy” in the message so the request i
 
 ## The service
 
-The website explains consultancy services offered by Employee EPF Care India. Reading it, or sending an enquiry, does not by itself create a professional engagement. An engagement, if any, is agreed separately in writing and may be declined.
+The website explains consultancy services offered by Employee EPF Care. Reading it, or sending an enquiry, does not by itself create a professional engagement. An engagement, if any, is agreed separately in writing and may be declined.
 
 ## No guarantees
 
@@ -685,7 +685,7 @@ These terms are intended to be read with the laws of India. They should be revie
     title: "Disclaimer",
     body: `${reviewBanner}
 
-Employee EPF Care India is an independent consultancy. It is not the Employees’ Provident Fund Organisation, the Employees’ State Insurance Corporation, the Income Tax Department, or any other government body. It is not an official partner, agent, or authorised representative of those bodies.
+Employee EPF Care is an independent consultancy. It is not the Employees’ Provident Fund Organisation, the Employees’ State Insurance Corporation, the Income Tax Department, or any other government body. It is not an official partner, agent, or authorised representative of those bodies.
 
 Mentions of employers and private PF trusts, including organisations such as Wipro, Adecco, HCL, TCS, and Shriram Finance, are only to help readers recognise a situation. The consultancy is not affiliated with, endorsed by, or speaking for those organisations or their trusts.
 

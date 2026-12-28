@@ -1,5 +1,5 @@
 export const INDEPENDENCE =
-  "Employee EPF Care India is an independent consultancy. It is not a government department and is not an official partner of EPFO, ESIC, the Income Tax Department, or any employer.";
+  "Employee EPF Care is an independent consultancy. It is not a government department and is not an official partner of EPFO, ESIC, the Income Tax Department, or any employer.";
 
 export const STATUS_LABEL: Record<string, string> = {
   new: "New",
@@ -106,6 +106,11 @@ export function safeHttp(url: string): string {
     return "";
   }
   return "";
+}
+
+export function safeImageUrl(url: string): string {
+  if (/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(url)) return url;
+  return safeHttp(url);
 }
 
 export function whatsappHref(number: string, message: string): string {

@@ -1,6 +1,6 @@
 MASTER PRODUCTION-LEVEL FULL STACK DEVELOPMENT PROMPT
 
-Project: Employee EPF Care India
+Project: Employee EPF Care
 
 Developed by HK SoftTech
 
@@ -8,7 +8,7 @@ Act as a Senior Full Stack Software Architect, UI/UX Designer, Backend Engineer,
 
 Your task is to design and develop a complete, production-ready, enterprise-quality dynamic business consultancy website for the brand:
 
-Employee EPF Care India
+Employee EPF Care
 
 Founder: Kamal Shukla
 Development Company: HK SoftTech
@@ -72,7 +72,7 @@ Use stable, compatible package versions and maintain a clean, scalable project a
 Create a premium, professional, corporate consultancy website.
 
 Brand Name:
-Employee EPF Care India
+Employee EPF Care
 
 Founder:
 Kamal Shukla

@@ -10,7 +10,7 @@ export const Route = createFileRoute("/_public/who-we-serve")({
   head: ({ match }) =>
     pageHead({
       title: "Who We Serve | Employees, Employers, HR and Corporates",
-      description: "How Employee EPF Care India works with individual employees, employers, HR departments, and corporate organisations.",
+      description: "How Employee EPF Care works with individual employees, employers, HR departments, and corporate organisations.",
       path: "/who-we-serve",
       publicUrl: match.context.nav.settings.publicUrl,
     }),

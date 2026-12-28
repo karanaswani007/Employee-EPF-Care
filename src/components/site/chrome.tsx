@@ -26,7 +26,7 @@ export function Logo({ light = false }: { light?: boolean }) {
         <path d="M12 40c6-3 18-3 24 0" fill="none" strokeWidth="2.2" strokeLinecap="round" className="stroke-mark" />
       </svg>
       <span className="leading-tight">
-        <span className={`block font-display text-base font-semibold ${ink}`}>Employee EPF Care India</span>
+        <span className={`block font-display text-base font-semibold ${ink}`}>Employee EPF Care</span>
         <span className={`block text-xs ${light ? "text-on-navy/80" : "text-muted"}`}>Consult · Support · Grow</span>
       </span>
     </span>
@@ -131,7 +131,7 @@ export function SiteHeader({ nav }: { nav: NavData }) {
       </div>
       <div className="border-b border-line bg-card">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-          <Link to="/" aria-label="Employee EPF Care India, home" onClick={close}>
+          <Link to="/" aria-label="Employee EPF Care, home" onClick={close}>
             <Logo />
           </Link>
           <nav className="hidden items-center lg:flex" aria-label="Primary">
@@ -260,12 +260,12 @@ export function SiteFooter({ nav }: { nav: NavData }) {
         <div>
           <Link
             to="/"
-            aria-label="Employee EPF Care India, home"
+            aria-label="Employee EPF Care, home"
             className="mb-1 inline-flex overflow-hidden rounded-lg bg-card p-1 shadow-sm"
           >
             <img
-              src="/favicon.png"
-              alt="Employee EPF Care India company logo"
+              src="/employee-epf-care.png"
+              alt="Employee EPF Care company logo"
               width={1536}
               height={1024}
               className="h-24 w-60 object-cover object-center"
@@ -364,6 +364,7 @@ function NewsletterForm() {
           type="email"
           required
           value={email}
+          suppressHydrationWarning
           onChange={(event) => setEmail(event.target.value)}
           placeholder="Your email"
           className="h-11 min-w-0 flex-1 rounded-md border border-on-navy/20 bg-card px-3 text-sm text-ink"

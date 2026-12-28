@@ -1,4 +1,4 @@
--- Employee EPF Care India — content, enquiries, and staff roles.
+-- Employee EPF Care — content, enquiries, and staff roles.
 
 create table if not exists site_settings (
   id int primary key check (id = 1),

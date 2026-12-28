@@ -12,7 +12,7 @@ import {
 import { PageHero } from "@/components/site/chrome";
 import { RichText } from "@/components/site/rich";
 import { btn } from "@/lib/site/ui";
-import { INDEPENDENCE, lines, safeHttp } from "@/lib/site/format";
+import { INDEPENDENCE, lines, safeHttp, safeImageUrl } from "@/lib/site/format";
 import { absoluteUrl, breadcrumbLd, pageHead, plainText } from "@/lib/site/seo";
 
 export const Route = createFileRoute("/_public/about")({
@@ -59,7 +59,7 @@ export const Route = createFileRoute("/_public/about")({
 
 function About() {
   const { settings } = Route.useRouteContext().nav;
-  const founderImage = safeHttp(settings.founderPhoto);
+  const founderImage = safeImageUrl(settings.founderPhoto);
   const founderSocials = [
     { label: "LinkedIn", href: safeHttp(settings.founderLinkedin), Icon: Linkedin },
     { label: "Facebook", href: safeHttp(settings.founderFacebook), Icon: Facebook },
@@ -101,7 +101,7 @@ function About() {
             <h2 id="founder-profile-title" className="mt-2 font-display text-3xl font-semibold text-navy sm:text-4xl">
               Meet the founder
             </h2>
-            <p className="mt-3 text-muted">The person behind Employee EPF Care India and its commitment to clear, independent guidance.</p>
+            <p className="mt-3 text-muted">The person behind Employee EPF Care and its commitment to clear, independent guidance.</p>
           </div>
           <div className="mt-6 grid overflow-hidden rounded-3xl border border-line bg-card shadow-card lg:grid-cols-[minmax(260px,0.8fr)_1.2fr]">
             <div className="relative min-h-72 overflow-hidden bg-paper lg:min-h-[390px]">
@@ -122,7 +122,7 @@ function About() {
                 </div>
               )}
               <span className="absolute bottom-4 left-4 rounded-full border border-line bg-card/95 px-3 py-1 text-xs font-semibold text-navy">
-                Employee EPF Care India
+                Employee EPF Care
               </span>
             </div>
             <div className="p-6 sm:p-8 lg:p-10">

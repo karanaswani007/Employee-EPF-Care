@@ -995,17 +995,24 @@ export const saveSettings = createServerFn({ method: "POST" })
       "youtube",
       "instagram",
       "publicUrl",
-      "founderPhoto",
       "founderLinkedin",
       "founderFacebook",
       "founderYoutube",
       "founderInstagram",
     ] as const;
     for (const key of httpsFields) {
-      const url = clip(data[key], key === "founderPhoto" ? 800 : 300);
+      const url = clip(data[key], 300);
       if (url && !/^https:\/\/[^\s]+$/.test(url)) {
         return { ok: false as const, error: `${key} must be an https link or be left blank.` };
       }
+    }
+    const founderPhoto = clip(data.founderPhoto, 4 * 1024 * 1024);
+    if (
+      founderPhoto &&
+      !/^https:\/\/[^\s]+$/.test(founderPhoto) &&
+      !/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(founderPhoto)
+    ) {
+      return { ok: false as const, error: "Founder photo must be an uploaded JPG, PNG, WebP, or an HTTPS link." };
     }
     await sql`
       update site_settings set
@@ -1015,7 +1022,7 @@ export const saveSettings = createServerFn({ method: "POST" })
         founder_name = ${clip(data.founderName, 80)},
         founder_role = ${clip(data.founderRole, 80)},
         founder_bio = ${clip(data.founderBio, 2000)},
-        founder_photo = ${clip(data.founderPhoto, 800)},
+        founder_photo = ${founderPhoto},
         founder_linkedin = ${clip(data.founderLinkedin, 300)},
         founder_facebook = ${clip(data.founderFacebook, 300)},
         founder_youtube = ${clip(data.founderYoutube, 300)},
